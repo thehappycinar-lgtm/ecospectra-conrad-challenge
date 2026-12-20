@@ -1,0 +1,595 @@
+﻿<!DOCTYPE html>
+<html lang="tr" data-l="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoSpectra</title>
+<meta name="claude:search" content="EcoSpectra ürün tanıtım sitesi: mevcut sokak lambalarına aletsiz takılan, güneş enerjili ve motorlu amber filtre kapsülü. Ziyaretçi Türkçe ile İngilizce arasında geçer, gece tozlaştırıcılarının ışıktan nasıl etkilendiğini gösteren etkileşimli simülasyonu dener ve ürünün döndürülebilir 3D modelini inceler. Koyu orman yeşili ve açık yaprak yeşili bantlarla, amber vurgulu bir ürün sayfası; bilimsel arka plan, montaj adımları, teknik özellikler, sık sorulan sorular ve takım bölümü içerir.">
+<script>try{const l=localStorage.getItem('es-lang');if(l==='en'||l==='tr'){document.documentElement.dataset.l=l;document.documentElement.lang=l}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--forest:#0d2a1f;--forest2:#163f2d;--leaf:#3fa463;--leafInk:light-dark(#1f7a41,#7fd39a);--amber:#f5a000;--paper:light-dark(#f7fbf6,#0c1913);--mint:light-dark(#e6f3e8,#10241a);--ink:light-dark(#10231a,#e4efe7);--mute:light-dark(#4a6255,#9db6a7);--amberInk:light-dark(#9a5d00,#ffc04d);--line:light-dark(#cfe0d3,#24402f);--card:light-dark(#ffffff,#132a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-l=en] .tr,:root:not([data-l=en]) .en{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Figtree,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;margin-bottom:14px}
+h3{font-size:21px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 14px}
+a{color:inherit}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.dark{background:var(--forest);color:#e6f2ea;--mute:#a9c6b4;--line:#2a5440;--card:#123626;--leafInk:#7fd39a}
+.mintb{background:var(--mint)}
+.lead{font-size:19px;max-width:62ch}
+.note{font-size:14px;color:var(--mute)}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;cursor:pointer;background:transparent;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn.a{background:var(--amber);color:#1c1200}
+.btn.b{border:1.5px solid #7fd39a;color:#e6f2ea}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--forest);color:#e6f2ea;border-bottom:1px solid #214a37}
+.nav{display:flex;align-items:center;gap:14px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;font:800 22px Outfit,sans-serif;text-decoration:none;flex:none}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:4px;flex:1}
+.links a{text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px;color:#cfe5d7;white-space:nowrap}
+.links a:hover{background:#1b4a35;color:#fff}
+.lang{display:flex;background:#12382a;border-radius:10px;padding:3px;flex:none}
+.lang button{min-height:38px;padding:0 12px;color:#cfe5d7}
+.lang button[aria-pressed=true]{background:#7fd39a;color:#0d2a1f}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;margin:10px 0 18px}
+.hero .brand{font:700 18px Outfit,sans-serif;color:#7fd39a}
+.hero .lead{color:#cfe5d7}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.art{width:100%;height:auto;display:block;border-radius:22px}
+.art text{font:600 15px Figtree,sans-serif;fill:#e9f3ec}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;border-top:1px solid #2a5440;padding-top:26px}
+.figs b{display:block;font:800 clamp(34px,4vw,48px)/1 Outfit,sans-serif;color:#7fd39a}
+.figs b.am{color:var(--amber)}
+.figs span{display:block;font-size:15px;color:#cfe5d7;margin-top:6px}
+.figs small{display:block;font-size:13px;color:#8fb09d;margin-top:4px}
+
+/* problem */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.bars{display:grid;gap:18px;margin-top:6px}
+.bar h3{font-size:18px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;margin-top:6px}
+.track{height:26px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;background:var(--leaf)}
+.fill.lit{background:#c9d1cb}
+.row b{text-align:end}
+.spec{margin-top:30px}
+.spectrum{position:relative;height:46px;border-radius:10px;background:linear-gradient(90deg,#7a2fd0 0%,#3b4cff 17%,#1aa6ff 27%,#18c76a 40%,#d9e81c 57%,#ffd21a 60%,#ffa514 63%,#ff4b14 73%,#b0100a 100%)}
+.cut{position:absolute;top:0;bottom:0;left:0;width:56%;background:repeating-linear-gradient(135deg,rgba(10,25,18,.72) 0 8px,rgba(10,25,18,.5) 8px 16px);border-radius:10px 0 0 10px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.speclab{display:grid;grid-template-columns:56fr 44fr;font-size:14px;margin-top:6px;gap:8px}
+.speclab .pass{color:var(--amberInk);font-weight:700}
+
+/* sim */
+.simbox{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start;margin-top:24px}
+#sim{width:100%;display:block;border-radius:16px;background:#07170f;aspect-ratio:2/1}
+.ctl{display:grid;gap:16px}
+.seg{display:flex;flex-wrap:wrap;background:#0a2017;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;color:#cfe5d7;padding:0 10px}
+.seg button[aria-pressed=true]{background:#e9f3ec;color:#0d2a1f}
+.seg button.am[aria-pressed=true]{background:var(--amber);color:#1c1200}
+.ctl label{display:block;font-size:15px;font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:#7fd39a;min-height:36px}
+.ctl output{font-weight:700;color:#7fd39a}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.stats div{border-top:3px solid #7fd39a;padding-top:6px}
+.stats div.am{border-color:var(--amber)}
+.stats b{display:block;font:800 30px/1.1 Outfit,sans-serif}
+.stats span{font-size:14px;color:#a9c6b4}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{background:#12382a;color:#e6f2ea}
+.acts button.a{background:#7fd39a;color:#0d2a1f}
+#cmp{margin-top:18px;display:grid;gap:10px}
+#cmp .row{grid-template-columns:9em minmax(0,1fr) 7em}
+#cmp .track{background:#1b4532}
+.how{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;font-size:15px;color:#cfe5d7}
+.how h3{color:#fff;font-size:18px}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--leaf);color:#fff;font:800 18px Outfit,sans-serif;display:grid;place-items:center}
+.steps.am li::before{background:var(--amber);color:#1c1200}
+.steps b{display:block;font-size:18px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 8px}
+.big div{border-top:3px solid var(--leaf);padding-top:8px}
+.big b{display:block;font:800 34px/1.05 Outfit,sans-serif}
+.big span{font-size:14px;color:var(--mute)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px;margin-top:8px}
+.parts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.parts b{display:block}
+.parts span{color:var(--mute);font-size:15px}
+
+/* model */
+.mframe{width:100%;height:min(78vh,720px);min-height:460px;border:0;border-radius:18px;display:block;background:#0b1020;margin-top:20px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#cfe5d7;margin-top:12px}
+
+/* table, faq */
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{text-align:start;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+td:first-child{font-weight:700;width:30%}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font:700 19px Outfit,sans-serif;min-height:28px}
+details p{margin:10px 0 0;max-width:70ch}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;max-width:820px}
+.person{display:flex;gap:18px;align-items:center;background:#123626;border-radius:18px;padding:22px}
+.av{width:76px;height:76px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 28px Outfit,sans-serif;color:#0d2a1f;background:#7fd39a}
+.av.am{background:var(--amber)}
+.person h3{font-size:24px;color:#fff;margin:0}
+.person span{color:#a9c6b4;font-size:15px}
+footer{background:#081c14;color:#a9c6b4;padding:40px 0;font-size:14px}
+footer ol{padding-inline-start:20px;margin:8px 0 18px}
+footer a{color:#cfe5d7}
+
+@media(max-width:960px){.hgrid,.two,.simbox{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px}}
+@media(max-width:640px){section{padding:52px 0}.parts,.team{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:minmax(0,1fr)}.stats b{font-size:24px}.row{grid-template-columns:6.5em minmax(0,1fr) 3em}#cmp .row{grid-template-columns:6.5em minmax(0,1fr) 5.5em}.nav{flex-wrap:wrap;padding:6px 0}.links{order:3;flex-basis:100%}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>window.relabel=()=>{const L=document.documentElement.dataset.l==='en'?'en':'tr';for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.querySelector('.'+L)||h).textContent:''}};new MutationObserver(()=>relabel()).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="EcoSpectra">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 9 6 14 6 19a10 10 0 0 0 20 0c0-5-3-10-10-16z" fill="#3fa463"/><path d="M8 20a8 8 0 0 0 16 0z" fill="#f5a000"/><path d="M16 9v20" stroke="#0d2a1f" stroke-width="2"/></svg>
+      EcoSpectra
+    </a>
+    <nav class="links scroll" aria-label="Bölümler">
+      <a href="#sorun"><span class="tr">Sorun</span><span class="en">Problem</span></a>
+      <a href="#simulasyon"><span class="tr">Simülasyon</span><span class="en">Simulation</span></a>
+      <a href="#urun"><span class="tr">Ürün</span><span class="en">Product</span></a>
+      <a href="#model"><span class="tr">3D model</span><span class="en">3D model</span></a>
+      <a href="#montaj"><span class="tr">Montaj</span><span class="en">Installation</span></a>
+      <a href="#sss"><span class="tr">SSS</span><span class="en">FAQ</span></a>
+      <a href="#takim"><span class="tr">Takım</span><span class="en">Team</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button id="lTR" aria-pressed="true">TR</button>
+      <button id="lEN" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="dark hero">
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <div class="brand">EcoSpectra</div>
+        <h1><span class="tr">Sokak lambaları gece tozlaşmasını bozmasın.</span><span class="en">Streetlights shouldn't disrupt night-time pollination.</span></h1>
+        <p class="lead tr">EcoSpectra, mevcut sokak lambalarına aletsiz takılan, güneş enerjili bir filtre kapsülüdür. Hava kararınca amber filtreyi kendiliğinden lambanın altına çevirir ve böcekleri en çok çeken mavi ışığı keser. Lamba değişmez, kablo çekilmez.</p>
+        <p class="lead en">EcoSpectra is a solar-powered filter capsule that clips onto existing streetlights without tools. When it gets dark, it automatically rotates an amber filter under the lamp and blocks the blue light that attracts insects most. No new lamp, no wiring.</p>
+        <div class="cta">
+          <a class="btn a" href="#simulasyon"><span class="tr">Simülasyonu dene</span><span class="en">Try the simulation</span></a>
+          <a class="btn b" href="#model"><span class="tr">3D modeli incele</span><span class="en">Explore the 3D model</span></a>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 600 500" role="img" aria-label="Amber ışık veren EcoSpectra kapsüllü sokak lambası, altında çiçekler ve gece kelebekleri">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06140e"/><stop offset="1" stop-color="#153a2a"/></linearGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb02e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></linearGradient>
+          <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb02e" stop-opacity=".35"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="500" rx="22" fill="url(#sky)"/>
+        <g fill="#e9f3ec" opacity=".7"><circle cx="60" cy="50" r="1.6"/><circle cx="210" cy="36" r="1.2"/><circle cx="380" cy="28" r="1.5"/><circle cx="560" cy="150" r="1.2"/><circle cx="470" cy="200" r="1"/><circle cx="30" cy="190" r="1.2"/><circle cx="250" cy="70" r="1"/></g>
+        <circle cx="520" cy="70" r="26" fill="#efeccf" opacity=".9"/>
+        <polygon points="300,152 452,152 590,470 150,470" fill="url(#cone)"/>
+        <ellipse cx="370" cy="455" rx="230" ry="38" fill="url(#pool)"/>
+        <path d="M0 440 Q150 410 300 432 T600 425 V500 H0z" fill="#103322"/>
+        <rect x="104" y="128" width="14" height="330" rx="4" fill="#2b3a33"/>
+        <path d="M111 136 Q120 108 170 112 L300 122" stroke="#2b3a33" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <rect x="286" y="104" width="180" height="50" rx="25" fill="#cfe3d6" fill-opacity=".22" stroke="#a7cdb4" stroke-width="2"/>
+        <rect x="300" y="118" width="152" height="12" rx="3" fill="#8a9099"/>
+        <path d="M292 129 H460 A25 25 0 0 1 436 152 H316 A25 25 0 0 1 292 129z" fill="#f5a000" opacity=".92"/>
+        <rect x="278" y="110" width="12" height="38" rx="5" fill="#465049"/>
+        <path d="M318 86 L436 78 L440 92 L322 100z" fill="#1d3557" stroke="#9aa1aa" stroke-width="2"/>
+        <path d="M350 98 V106 M410 92 V106" stroke="#9aa1aa" stroke-width="3"/>
+        <g id="flowers">
+          <g transform="translate(200 438)"><path d="M0 0 V-34" stroke="#3fa463" stroke-width="3"/><g fill="#f4f1e8"><circle cx="0" cy="-44" r="7"/><circle cx="-9" cy="-37" r="7"/><circle cx="9" cy="-37" r="7"/><circle cx="-6" cy="-27" r="7"/><circle cx="6" cy="-27" r="7"/></g><circle cx="0" cy="-35" r="5" fill="#f5c400"/></g>
+          <g transform="translate(330 444)"><path d="M0 0 V-40" stroke="#3fa463" stroke-width="3"/><g fill="#f0d7e6"><circle cx="0" cy="-50" r="8"/><circle cx="-10" cy="-42" r="8"/><circle cx="10" cy="-42" r="8"/><circle cx="-6" cy="-32" r="8"/><circle cx="6" cy="-32" r="8"/></g><circle cx="0" cy="-41" r="5" fill="#f5c400"/></g>
+          <g transform="translate(470 440)"><path d="M0 0 V-30" stroke="#3fa463" stroke-width="3"/><g fill="#e7f0d0"><circle cx="0" cy="-40" r="7"/><circle cx="-9" cy="-33" r="7"/><circle cx="9" cy="-33" r="7"/><circle cx="-6" cy="-23" r="7"/><circle cx="6" cy="-23" r="7"/></g><circle cx="0" cy="-32" r="5" fill="#f5c400"/></g>
+          <g transform="translate(560 432)"><path d="M0 0 V-26" stroke="#3fa463" stroke-width="3"/><g fill="#f4f1e8"><circle cx="0" cy="-34" r="6"/><circle cx="-8" cy="-28" r="6"/><circle cx="8" cy="-28" r="6"/><circle cx="-5" cy="-20" r="6"/><circle cx="5" cy="-20" r="6"/></g><circle cx="0" cy="-27" r="4" fill="#f5c400"/></g>
+        </g>
+        <g fill="#d9c9a8"><g transform="translate(232 388) rotate(-20)"><ellipse rx="9" ry="5" cx="-7"/><ellipse rx="9" ry="5" cx="7"/><ellipse rx="3" ry="7" fill="#b9a780"/></g>
+          <g transform="translate(355 370) rotate(15)"><ellipse rx="9" ry="5" cx="-7"/><ellipse rx="9" ry="5" cx="7"/><ellipse rx="3" ry="7" fill="#b9a780"/><circle cx="0" cy="8" r="2.4" fill="#f5c400"/></g>
+          <g transform="translate(498 386) rotate(-8)"><ellipse rx="8" ry="4.5" cx="-6"/><ellipse rx="8" ry="4.5" cx="6"/><ellipse rx="2.6" ry="6" fill="#b9a780"/></g></g>
+        <path d="M466 116 L520 116" stroke="#e9f3ec" stroke-width="1.5"/>
+        <text x="526" y="112" class="tr" text-anchor="start">EcoSpectra</text><text x="526" y="130" class="tr" text-anchor="start" font-size="13" opacity=".8">kapsülü</text>
+        <text x="526" y="112" class="en">EcoSpectra</text><text x="526" y="130" class="en" font-size="13" opacity=".8">capsule</text>
+        <text x="300" y="250" class="tr">amber ışık, mavi yok</text><text x="300" y="250" class="en">amber light, no blue</text>
+        <text x="24" y="482" class="tr">çiçeğe giden gece tozlaştırıcıları</text><text x="24" y="482" class="en">night pollinators reaching flowers</text>
+      </svg>
+    </div>
+    <div class="figs">
+      <div><b><span class="tr">%62</span><span class="en">62%</span></b><span class="tr">LED sokak lambasıyla aydınlatılan çayırlarda daha az gece tozlaştırıcı ziyareti</span><span class="en">fewer nocturnal pollinator visits on meadows lit by LED streetlights</span><small>Knop vd. / et al., Nature 2017</small></div>
+      <div><b class="am"><span class="tr">~%60</span><span class="en">~60%</span></b><span class="tr">amber filtreli ışıkta, beyaz LED'e göre daha az böcek</span><span class="en">fewer insects at amber-filtered lights than at white LEDs</span><small>Smithsonian, Amazon</small></div>
+      <div><b>0</b><span class="tr">kablo; güneş paneli ve bataryayla çalışır</span><span class="en">wires; runs on a solar panel and battery</span><small class="tr">EcoSpectra tasarımı</small><small class="en">EcoSpectra design</small></div>
+      <div><b>5</b><span class="tr">adımda, aletsiz montaj</span><span class="en">steps, tool-free installation</span><small class="tr">EcoSpectra tasarımı</small><small class="en">EcoSpectra design</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="sorun">
+  <div class="wrap two">
+    <div>
+      <h2><span class="tr">Gece ışığı, tozlaştırıcıları çiçeklerden uzaklaştırıyor</span><span class="en">Light at night keeps pollinators away from flowers</span></h2>
+      <p class="tr">Pek çok bitki yalnızca gündüz arılarla değil, gece de güveler ve başka böceklerle tozlaşır. İsviçre'de yapılan bir saha deneyinde, LED sokak lambasıyla aydınlatılan çayırlarda gece tozlaştırıcılarının bitkileri ziyareti, karanlık çayırlara göre %62 daha azdı. İncelenen bitkide (lahana devedikeni, <i>Cirsium oleraceum</i>) meyve oluşumu, gündüz böcekleri gelmeye devam etmesine rağmen %13 düştü.</p>
+      <p class="en">Many plants are pollinated not only by bees during the day but also by moths and other insects at night. In a field experiment in Switzerland, nocturnal pollinators visited plants 62% less on meadows lit by LED streetlights than on dark meadows. The studied plant (cabbage thistle, <i>Cirsium oleraceum</i>) set 13% less fruit, even though daytime insects kept visiting it.</p>
+      <p class="tr">Bilinen nedenlerden biri, böceklerin ışığa çekilmesidir: lambanın çevresinde dönen bir böcek, o sırada çiçek ziyaret etmez.</p>
+      <p class="en">One known reason is that insects are drawn to light: an insect circling a lamp is not visiting flowers.</p>
+      <div class="bars">
+        <div class="bar">
+          <h3><span class="tr">Gece tozlaştırıcı ziyareti</span><span class="en">Nocturnal pollinator visits</span></h3>
+          <div class="row"><span class="tr">Karanlık çayır</span><span class="en">Dark meadow</span><div class="track"><div class="fill" style="width:100%"></div></div><b>100</b></div>
+          <div class="row"><span class="tr">Aydınlatılmış</span><span class="en">Lit meadow</span><div class="track"><div class="fill lit" style="width:38%"></div></div><b>38</b></div>
+        </div>
+        <div class="bar">
+          <h3><span class="tr">Meyve oluşumu (lahana devedikeni)</span><span class="en">Fruit set (cabbage thistle)</span></h3>
+          <div class="row"><span class="tr">Karanlık çayır</span><span class="en">Dark meadow</span><div class="track"><div class="fill" style="width:100%"></div></div><b>100</b></div>
+          <div class="row"><span class="tr">Aydınlatılmış</span><span class="en">Lit meadow</span><div class="track"><div class="fill lit" style="width:87%"></div></div><b>87</b></div>
+        </div>
+      </div>
+      <p class="note tr">Karanlık çayır 100 kabul edilerek gösterilmiştir. Kaynak: Knop vd., Nature 548, 206–209 (2017).</p>
+      <p class="note en">Dark meadow set to 100. Source: Knop et al., Nature 548, 206–209 (2017).</p>
+    </div>
+    <div>
+      <h2><span class="tr">Neden amber?</span><span class="en">Why amber?</span></h2>
+      <p class="tr">Çoğu böceğin gözü en çok morötesi (UV), mavi ve yeşil ışığa duyarlıdır. Beyaz LED'ler çok miktarda mavi ışık yayar. Amber filtre, ışığın bu kısa dalga boylu bölümünü keser ve yalnızca sarı-turuncu ışığı geçirir.</p>
+      <p class="en">Most insects' eyes are most sensitive to ultraviolet, blue and green light. White LEDs emit a lot of blue light. An amber filter blocks this short-wavelength part of the light and lets mainly yellow-orange light through.</p>
+      <div class="spec">
+        <div class="spectrum"><div class="cut"></div></div>
+        <div class="ticks"><span>400 nm</span><span>500 nm</span><span>600 nm</span><span>700 nm</span></div>
+        <div class="speclab"><span class="tr">Filtrenin kestiği bölüm: mor, mavi, yeşil</span><span class="en">Blocked by the filter: violet, blue, green</span><span class="tr pass">Geçen: amber</span><span class="en pass">Passes: amber</span></div>
+      </div>
+      <p class="tr" style="margin-top:24px">Smithsonian araştırmacılarının Amazon'da yaptığı bir çalışmada, amber filtreli ışıklar beyaz LED'lere göre yaklaşık %60 daha az böcek ve %34 daha az tür çekti.</p>
+      <p class="en" style="margin-top:24px">In a study by Smithsonian researchers in the Amazon, amber-filtered lights attracted about 60% fewer insects and 34% fewer species than white LEDs.</p>
+      <p class="tr"><b>Dürüst not:</b> amber ışık etkiyi azaltır ama sıfırlamaz. Aynı çalışmada ışık saçan iki böcek grubu amber ışığa daha çok geldi. EcoSpectra'nın amacı zararı tamamen yok etmek değil, belirgin şekilde azaltmaktır.</p>
+      <p class="en"><b>Honest note:</b> amber light reduces the effect but does not remove it. In the same study, two groups of bioluminescent insects were attracted more to amber light. EcoSpectra aims to clearly reduce the harm, not to eliminate it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="simulasyon">
+  <div class="wrap">
+    <h2><span class="tr">Kendin test et: ışık ve tozlaşma</span><span class="en">Test it yourself: light and pollination</span></h2>
+    <p class="lead tr" style="color:#cfe5d7">Gece kelebekleri çiçekten çiçeğe uçup polen taşıyor. Lambayı aç, rengini değiştir ve tozlaşmanın nasıl değiştiğini izle. Ardından üç durumu aynı koşullarda karşılaştır.</p>
+    <p class="lead en" style="color:#cfe5d7">Moths fly from flower to flower carrying pollen. Turn the lamp on, change its colour and watch how pollination changes. Then compare all three cases under the same conditions.</p>
+    <div class="simbox">
+      <div>
+        <canvas id="sim" aria-label="Tozlaşma simülasyonu / pollination simulation"></canvas>
+        <div class="stats">
+          <div><b id="sPol">0</b><span class="tr">tozlaşma / dakika</span><span class="en">pollinations / minute</span></div>
+          <div class="am"><b id="sTrap">0</b><span class="tr">lambada dönen böcek</span><span class="en">insects circling the lamp</span></div>
+          <div><b id="sVis">0</b><span class="tr">toplam çiçek ziyareti</span><span class="en">total flower visits</span></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <div>
+          <label><span class="tr">Lamba</span><span class="en">Lamp</span></label>
+          <div class="seg" role="group" aria-label="Lamba / Lamp">
+            <button id="mOff" aria-pressed="true"><span class="tr">Kapalı</span><span class="en">Off</span></button>
+            <button id="mWhite" aria-pressed="false"><span class="tr">Beyaz LED</span><span class="en">White LED</span></button>
+            <button id="mAmber" class="am" aria-pressed="false">EcoSpectra</button>
+          </div>
+        </div>
+        <div>
+          <label for="nMoth"><span class="tr">Gece kelebeği sayısı</span><span class="en">Number of moths</span>: <output id="oMoth">30</output></label>
+          <input id="nMoth" type="range" min="10" max="60" step="5" value="30">
+        </div>
+        <div>
+          <label for="aAmb"><span class="tr">Amber ışığın çekiciliği (beyaz = %100)</span><span class="en">Attraction of amber light (white = 100%)</span>: <output id="oAmb">%40</output></label>
+          <input id="aAmb" type="range" min="10" max="100" step="5" value="40">
+          <p class="note tr" style="margin:4px 0 0">Varsayılan %40: Amazon çalışmasındaki yaklaşık %60 daha az böceğe göre seçildi.</p>
+          <p class="note en" style="margin:4px 0 0">Default 40%: based on about 60% fewer insects in the Amazon study.</p>
+        </div>
+        <div class="acts">
+          <button id="bFast" aria-pressed="false"><span class="tr">Hızlandır ×3</span><span class="en">Speed ×3</span></button>
+          <button id="bReset"><span class="tr">Sıfırla</span><span class="en">Reset</span></button>
+          <button id="bCmp" class="a"><span class="tr">Üçünü karşılaştır</span><span class="en">Compare all three</span></button>
+        </div>
+        <div id="cmp" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="how">
+      <div><h3><span class="tr">Model nasıl çalışır?</span><span class="en">How the model works</span></h3><p class="tr">Her kelebek bir çiçeğe gider, polen alır ve başka bir çiçeğe uçar. Başka çiçekten polen getirdiği her ziyaret bir tozlaşma sayılır. Lamba açıkken, ışığa yakın kelebeklerin lambaya çekilip etrafında dönme olasılığı vardır; bir süre sonra bazıları geri döner.</p><p class="en">Each moth visits a flower, picks up pollen and flies to another flower. Every visit that brings pollen from a different flower counts as a pollination. When the lamp is on, moths near the light may be drawn to it and circle it; after a while some fly back.</p></div>
+      <div><h3><span class="tr">Ayarlar nereden geliyor?</span><span class="en">Where the settings come from</span></h3><p class="tr">Beyaz LED'in çekme gücü, modelde çiçek ziyaretlerini karanlığa göre yaklaşık %61 azaltacak şekilde ayarlandı; bu, Knop çalışmasındaki %62'ye yakındır. Amber ışığın çekiciliği kaydırıcıyla değiştirilebilir.</p><p class="en">The pull of the white LED was tuned so that, in the model, flower visits drop by about 61% compared with darkness, close to the 62% in the Knop study. The attraction of amber light can be changed with the slider.</p></div>
+      <div><h3><span class="tr">Bu bir modeldir</span><span class="en">This is a model</span></h3><p class="tr">Simülasyon gerçek bir ölçüm değil, mekanizmayı göstermek için yapılmış bir eğitim modelidir. Doğada sonuç böcek türüne, lambaya, mesafeye ve çevreye göre değişir. EcoSpectra'nın kendi saha testi henüz yapılmadı.</p><p class="en">The simulation is not a measurement; it is a teaching model that shows the mechanism. In nature, results depend on insect species, lamp, distance and surroundings. EcoSpectra itself has not been field-tested yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="mintb" id="urun">
+  <div class="wrap two">
+    <div>
+      <h2><span class="tr">EcoSpectra nasıl çalışır?</span><span class="en">How EcoSpectra works</span></h2>
+      <p class="tr">Kapsül mevcut lamba başını sarar. İçinde 180° dönebilen yarım bir amber kabuk vardır. Gündüz kabuk üstte, gölgede durur; gece lambanın altına döner ve ışık amber renkte çıkar.</p>
+      <p class="en">The capsule wraps around the existing lamp head. Inside is an amber half-shell that can rotate 180°. During the day the shell rests on top in the shade; at night it rotates under the lamp and the light comes out amber.</p>
+      <ol class="steps">
+        <li><span><b class="tr">Güneşten enerji</b><b class="en">Energy from the sun</b><span class="tr">Panel gündüz bataryayı şarj eder; panelin voltajı da ikinci bir gece/gündüz sensörü olarak kullanılır.</span><span class="en">The panel charges the battery by day; its voltage also serves as a second day/night sensor.</span></span></li>
+        <li><span><b class="tr">Karar</b><b class="en">Decision</b><span class="tr">Işık 20 lux'un altına düşüp 10 dakika öyle kalırsa mikrodenetleyici "gece" der. Gecikme, bulut ve araba farlarının yanlış geçiş yaptırmasını önler.</span><span class="en">If light stays below 20 lux for 10 minutes, the microcontroller decides it is night. The delay prevents false switching from clouds and car headlights.</span></span></li>
+        <li><span><b class="tr">Dönüş</b><b class="en">Rotation</b><span class="tr">Redüktörlü motor, pinyon ve dişli üzerinden kabuğu yaklaşık 10 saniyede lambanın altına çevirir.</span><span class="en">A gear motor turns the shell under the lamp in about 10 seconds through a pinion and gear arc.</span></span></li>
+        <li><span><b class="tr">Dur ve uyu</b><b class="en">Stop and sleep</b><span class="tr">Hall sensörü mıknatısı görünce motor durur, sistem uyku moduna geçer.</span><span class="en">When a Hall sensor detects the magnet, the motor stops and the system goes to sleep.</span></span></li>
+        <li><span><b class="tr">Sabah geri</b><b class="en">Back in the morning</b><span class="tr">Işık 50 lux'u geçince kabuk üste döner ve güneşin UV'sinden korunur.</span><span class="en">When light rises above 50 lux, the shell turns back to the top and is protected from the sun's UV.</span></span></li>
+      </ol>
+      <div class="big">
+        <div><b>180°</b><span class="tr">dönüş, günde 2 kez</span><span class="en">rotation, twice a day</span></div>
+        <div><b>~10 s</b><span class="tr">bir geçiş</span><span class="en">per switch</span></div>
+        <div><b>~0,1 Wh</b><span class="tr">günlük enerji (tahmin)</span><span class="en">energy per day (estimate)</span></div>
+      </div>
+    </div>
+    <div>
+      <h2><span class="tr">Parçalar</span><span class="en">Parts</span></h2>
+      <div class="parts">
+        <div><b class="tr">Güneş paneli</b><b class="en">Solar panel</b><span class="tr">6 V 2 W, sabit üst gövdede, 25° eğik</span><span class="en">6 V 2 W, on the fixed upper body, tilted 25°</span></div>
+        <div><b class="tr">Işık sensörü</b><b class="en">Light sensor</b><span class="tr">Siperlikli, gökyüzüne bakar; lambanın kendi ışığını görmez</span><span class="en">Hooded and facing the sky; cannot see the lamp's own light</span></div>
+        <div><b class="tr">Amber kabuk</b><b class="en">Amber shell</b><span class="tr">180° yarım tüp, yalnızca LED bölümünü kapatır</span><span class="en">180° half tube covering only the LED section</span></div>
+        <div><b class="tr">Sabit dış tüp</b><b class="en">Fixed outer tube</b><span class="tr">UV dayanımlı polikarbonat; rüzgâr ve yağmuru içeri almaz</span><span class="en">UV-resistant polycarbonate; keeps out wind and rain</span></div>
+        <div><b class="tr">Motor ve dişliler</b><b class="en">Motor and gears</b><span class="tr">N20 redüktörlü motor, 1:10 dişli oranı</span><span class="en">N20 gear motor, 1:10 gear ratio</span></div>
+        <div><b class="tr">Kontrol kutusu</b><b class="en">Control unit</b><span class="tr">Batarya, mikrodenetleyici, motor sürücü; hepsi üst gövdede</span><span class="en">Battery, microcontroller, motor driver; all in the upper body</span></div>
+        <div><b class="tr">Destek ayağı</b><b class="en">Support leg</b><span class="tr">Elle çevrilen topuz, kauçuk pedlerle lambanın üstüne oturur</span><span class="en">Hand knob; rubber pads rest on top of the lamp</span></div>
+        <div><b class="tr">Havalandırma</b><b class="en">Ventilation</b><span class="tr">Üstte panjur, altta su tahliye delikleri</span><span class="en">Louvres on top, drain holes at the bottom</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="model">
+  <div class="wrap">
+    <h2><span class="tr">Ürünü 3D incele</span><span class="en">Explore the product in 3D</span></h2>
+    <p class="lead tr" style="color:#cfe5d7">Gündüz ve gece arasında geç, parçaları ayır, içini gör ve montaj adımlarını izle.</p>
+    <p class="lead en" style="color:#cfe5d7">Switch between day and night, take the parts apart, look inside and watch the installation steps.</p>
+    <iframe id="mf" class="mframe" src="model.html#embed" sandbox="allow-scripts" title="EcoSpectra 3D model" loading="lazy"></iframe>
+    <div class="hint">
+      <span class="tr">Sürükle: döndür</span><span class="en">Drag: rotate</span>
+      <span class="tr">Tekerlek veya iki parmak: yakınlaştır</span><span class="en">Wheel or pinch: zoom</span>
+      <span class="tr">"Montajı göster": aletsiz takma adımları</span><span class="en">"Show installation": tool-free mounting steps</span>
+    </div>
+  </div>
+</section>
+
+<section id="montaj">
+  <div class="wrap two">
+    <div>
+      <h2><span class="tr">Tek kişi, aletsiz, birkaç dakikada</span><span class="en">One person, no tools, a few minutes</span></h2>
+      <p class="tr">Kapalı bir tüp, lamba sökülmeden takılamaz; çünkü direk kolu tüpün içinden geçer. Bu yüzden EcoSpectra menteşeyle ikiye açılır ve lambanın etrafına kapanır.</p>
+      <p class="en">A closed tube cannot be fitted without removing the lamp, because the pole arm passes through it. That is why EcoSpectra opens in two halves on a hinge and closes around the lamp.</p>
+      <p class="note tr">"Birkaç dakika" bir tasarım hedefidir; prototipte ölçülecektir.</p>
+      <p class="note en">"A few minutes" is a design target; it will be measured on the prototype.</p>
+    </div>
+    <ol class="steps am">
+      <li><span><b class="tr">Açık gelir</b><b class="en">Arrives open</b><span class="tr">Alt kapak ve kelepçenin alt çenesi açık, amber kabuk üstte park halinde.</span><span class="en">Lower door and clamp jaw open, amber shell parked on top.</span></span></li>
+      <li><span><b class="tr">Lambanın üstüne indir</b><b class="en">Lower onto the lamp</b><span class="tr">Taşıma sapından tut; kol, arka kapaktaki kauçuk contalı yuvaya oturur.</span><span class="en">Hold the handle; the arm sits in the rubber-sealed notch of the rear cap.</span></span></li>
+      <li><span><b class="tr">Topuzu çevir</b><b class="en">Turn the knob</b><span class="tr">Destek ayağı lambaya oturur, kapsül kendi ağırlığını taşır ve eller serbest kalır.</span><span class="en">The support leg rests on the lamp, the capsule carries its own weight, hands are free.</span></span></li>
+      <li><span><b class="tr">Kapağı kapat</b><b class="en">Close the door</b><span class="tr">Tüpün alt yarısı ve kelepçenin alt çenesi tek hareketle kapanır.</span><span class="en">The lower tube half and the lower clamp jaw close in one move.</span></span></li>
+      <li><span><b class="tr">Kilitle</b><b class="en">Lock</b><span class="tr">Üç mandalı ve kelepçe kolunu bastır. Kablo yok, lambaya delik yok.</span><span class="en">Snap the three latches and the clamp lever. No wires, no holes in the lamp.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="mintb" id="teknik">
+  <div class="wrap">
+    <h2><span class="tr">Teknik özellikler</span><span class="en">Specifications</span></h2>
+    <table class="stack">
+      <thead><tr><th><span class="tr">Özellik</span><span class="en">Feature</span></th><th><span class="tr">Değer</span><span class="en">Value</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="tr">Uyumluluk</span><span class="en">Compatibility</span></td><td><span class="tr">Ø42–76 mm direk kolları, mevcut LED armatürler</span><span class="en">Ø42–76 mm pole arms, existing LED luminaires</span></td></tr>
+        <tr><td><span class="tr">Boyut</span><span class="en">Size</span></td><td><span class="tr">Ø400 × 820 mm tüp</span><span class="en">Ø400 × 820 mm tube</span></td></tr>
+        <tr><td><span class="tr">Filtre</span><span class="en">Filter</span></td><td><span class="tr">Amber (yaklaşık 590 nm), 180° dönen yarım kabuk</span><span class="en">Amber (about 590 nm), rotating 180° half shell</span></td></tr>
+        <tr><td><span class="tr">Enerji</span><span class="en">Power</span></td><td><span class="tr">6 V 2 W güneş paneli, 2 × 18650 Li-ion batarya</span><span class="en">6 V 2 W solar panel, 2 × 18650 Li-ion battery</span></td></tr>
+        <tr><td><span class="tr">Günlük tüketim</span><span class="en">Daily use</span></td><td><span class="tr">Yaklaşık 0,1 Wh (motor 5 W × 10 s × 2 + 1 mA uyku akımı, tahmin)</span><span class="en">About 0.1 Wh (motor 5 W × 10 s × 2 + 1 mA sleep current, estimate)</span></td></tr>
+        <tr><td><span class="tr">Algılama</span><span class="en">Sensing</span></td><td><span class="tr">Işık sensörü + panel voltajı; 20/50 lux eşik, 10 dakika gecikme</span><span class="en">Light sensor + panel voltage; 20/50 lux thresholds, 10-minute delay</span></td></tr>
+        <tr><td><span class="tr">Montaj</span><span class="en">Installation</span></td><td><span class="tr">Menteşeli gövde, 3 mandal, kollu kelepçe; alet gerekmez</span><span class="en">Hinged body, 3 latches, lever clamp; no tools needed</span></td></tr>
+        <tr><td><span class="tr">Malzeme</span><span class="en">Materials</span></td><td><span class="tr">UV dayanımlı polikarbonat, alüminyum omurga, ASA/PETG gövde</span><span class="en">UV-resistant polycarbonate, aluminium spine, ASA/PETG housing</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note tr" style="margin-top:12px">Ölçüler ve değerler prototip için öngörülen değerlerdir.</p>
+    <p class="note en" style="margin-top:12px">Dimensions and values are planned for the prototype.</p>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="wrap">
+    <h2><span class="tr">Sık sorulan sorular</span><span class="en">Frequently asked questions</span></h2>
+    <details><summary><span class="tr">Neden doğrudan amber LED'li yeni lamba takılmıyor?</span><span class="en">Why not simply install new amber LED lamps?</span></summary>
+      <p class="tr">Şehirlerde çok sayıda beyaz LED lamba zaten takılı ve uzun yıllar çalışacak. EcoSpectra onları sökmeden, dışarıdan dönüştürür; bu, çalışan lambaları atmaktan daha az maliyet ve atık demektir.</p>
+      <p class="en">Cities already have many white LED lamps installed that will run for years. EcoSpectra converts them from the outside without removing them, which means less cost and less waste than throwing away working lamps.</p></details>
+    <details><summary><span class="tr">Amber ışık böcekleri tamamen korur mu?</span><span class="en">Does amber light fully protect insects?</span></summary>
+      <p class="tr">Hayır. Amber ışık çoğu gece böceğini beyaz ışıktan daha az çeker, ama etkiyi sıfırlamaz; bazı türler amber ışığa daha çok gelebilir. EcoSpectra etkiyi azaltmayı hedefler.</p>
+      <p class="en">No. Amber light attracts most night insects less than white light, but it does not remove the effect, and some species may be attracted more. EcoSpectra aims to reduce the effect.</p></details>
+    <details><summary><span class="tr">Amber ışıkta yol yeterince aydınlık olur mu?</span><span class="en">Is the street still bright enough with amber light?</span></summary>
+      <p class="tr">Filtre ışığın bir kısmını da azaltır. Bu yüzden filtrenin koyuluğu, yolun aydınlatma ihtiyacına göre seçilmeli ve prototipte ölçülmelidir. İstenirse akşam saatlerinde beyaz, gece yarısından sonra amber ışık veren bir "akıllı mod" yalnızca yazılımla eklenebilir.</p>
+      <p class="en">The filter also reduces some of the light. The filter's density must therefore match the street's lighting needs and be measured on the prototype. If needed, a "smart mode" with white light in the evening and amber after midnight can be added in software alone.</p></details>
+    <details><summary><span class="tr">Gündüz neden saydam kısım alta geliyor?</span><span class="en">Why is the clear side at the bottom during the day?</span></summary>
+      <p class="tr">Gündüz lamba genellikle sönüktür. Amber kabuk gündüz üstte, gölgede durur ve güneşin UV ışığıyla solmaz. Sisli havada lamba gündüz yanarsa beyaz ışık verir.</p>
+      <p class="en">During the day the lamp is usually off. The amber shell stays on top in the shade and does not fade in the sun's UV light. If the lamp is on during fog in daytime, it gives white light.</p></details>
+    <details><summary><span class="tr">Motor bozulursa ne olur?</span><span class="en">What if the motor fails?</span></summary>
+      <p class="tr">Redüktörlü motor kolay kolay geri dönmediği için kabuk büyük olasılıkla son konumunda kalır. Lamba her durumda ışık vermeye devam eder; bakımda mandallar açılıp kabuk elle doğru konuma getirilebilir.</p>
+      <p class="en">Because a gear motor does not easily turn backwards, the shell will most likely stay where it was. The lamp keeps working in any case; during maintenance the latches can be opened and the shell set by hand.</p></details>
+    <details><summary><span class="tr">Bakım nasıl yapılır?</span><span class="en">How is maintenance done?</span></summary>
+      <p class="tr">Mandallar açılınca alt kapak menteşeden aşağı sarkar. Tüpün içi silinir, batarya üst gövdeden değiştirilir; kapsülü lambadan sökmek gerekmez.</p>
+      <p class="en">Opening the latches lets the lower door swing down on its hinge. The tube is wiped and the battery is replaced from the upper body; the capsule stays on the lamp.</p></details>
+    <details><summary><span class="tr">Neden lambanın elektriği kullanılmıyor?</span><span class="en">Why not use the lamp's electricity?</span></summary>
+      <p class="tr">Lamba 230 V şebekeye bağlıdır; bağlantıyı yetkili bir elektrikçi yapmak zorundadır ve izin gerekir. Ayrıca birçok lambada elektrik gündüz kesiktir. Güneş paneli, kapsülü kablosuz ve tak-çalıştır yapar.</p>
+      <p class="en">The lamp runs on 230 V mains; only a licensed electrician may connect to it, and permission is needed. Many lamps also have no power during the day. The solar panel keeps the capsule wireless and plug-and-play.</p></details>
+  </div>
+</section>
+
+<section class="dark" id="takim">
+  <div class="wrap">
+    <h2><span class="tr">Takım</span><span class="en">Team</span></h2>
+    <p class="lead tr" style="color:#cfe5d7">EcoSpectra, Conrad Challenge için geliştirilen bir projedir.</p>
+    <p class="lead en" style="color:#cfe5d7">EcoSpectra is a project developed for the Conrad Challenge.</p>
+    <div class="team">
+      <div class="person"><div class="av" aria-hidden="true">ÇM</div><div><h3>Çınar Efe Mutlu</h3><span class="tr">EcoSpectra takımı</span><span class="en">EcoSpectra team</span></div></div>
+      <div class="person"><div class="av am" aria-hidden="true">GD</div><div><h3>Göksu Sim Duran</h3><span class="tr">EcoSpectra takımı</span><span class="en">EcoSpectra team</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b class="tr">Kaynaklar</b><b class="en">Sources</b>
+    <ol>
+      <li>Knop, E. et al. (2017). Artificial light at night as a new threat to pollination. <i>Nature</i> 548, 206–209. <a href="https://www.nature.com/articles/nature23288">nature.com/articles/nature23288</a></li>
+      <li>University of Bern (2017). Light pollution as a new threat to pollination. <a href="https://mediarelations.unibe.ch/media_releases/2017_e/media_releases_2017/light_pollution_as_a_new_threat_to_pollination/index_eng.html">mediarelations.unibe.ch</a></li>
+      <li>Smithsonian Magazine. Using amber-filtered bulbs instead of white light attracts fewer bugs. <a href="https://www.smithsonianmag.com/smithsonian-institution/using-amber-filtered-bulbs-instead-of-white-light-attracts-fewer-bugs-180977495/">smithsonianmag.com</a></li>
+    </ol>
+    <p class="tr">Sayfadaki oranlar EcoSpectra'nın değil, yukarıdaki çalışmaların ölçümleridir. Simülasyon ve enerji değerleri tahmindir. © EcoSpectra · Çınar Efe Mutlu, Göksu Sim Duran</p>
+    <p class="en">The percentages on this page are measurements from the studies above, not from EcoSpectra. Simulation and energy values are estimates. © EcoSpectra · Çınar Efe Mutlu, Göksu Sim Duran</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+let lang=root.dataset.l==='en'?'en':'tr';
+const mf=$('mf');
+function setLang(l){
+  lang=l;root.dataset.l=l;root.lang=l;
+  $('lTR').setAttribute('aria-pressed',String(l==='tr'));$('lEN').setAttribute('aria-pressed',String(l==='en'));
+  try{localStorage.setItem('es-lang',l)}catch(e){}
+  try{mf.contentWindow.postMessage({type:'lang',lang:l},'*')}catch(e){}
+  for(const c of document.querySelectorAll('.stack td'))delete c.dataset.l;
+  relabel();
+  $('oAmb').textContent=pct($('aAmb').value);
+  if(cmpRes)drawCmp();
+}
+$('lTR').onclick=()=>setLang('tr');$('lEN').onclick=()=>setLang('en');
+mf.addEventListener('load',()=>{try{mf.contentWindow.postMessage({type:'lang',lang},'*')}catch(e){}});
+
+// ---------- pollination simulation ----------
+const NF=12,LAMP={x:480,y:120},W=960,H=480;
+const P={k:.18,R:220,esc:.05,speed:95};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeSim(seed,n){
+  const r=rng(seed),fl=[],ms=[];
+  for(let i=0;i<NF;i++)fl.push({x:70+i*74+(r()-.5)*30,y:385+r()*50,seeds:0,glow:0,hue:i%3});
+  for(let i=0;i<n;i++){const f=Math.floor(r()*NF);ms.push({x:fl[f].x+(r()-.5)*80,y:fl[f].y-40-r()*140,t:Math.floor(r()*NF),carry:-1,st:0,w:0,a:0,rad:22+r()*45,ph:r()*6.28})}
+  return{r,fl,ms,time:0,ev:[],polls:0,visits:0};
+}
+function step(S,dt,A){
+  for(const m of S.ms){
+    m.ph+=dt*30;
+    if(m.st>=2){
+      if(A<=0||(m.st===2&&S.r()<P.esc*dt)){m.st=0;m.t=Math.floor(S.r()*NF);continue}
+      if(m.st===3){const dx=LAMP.x-m.x,dy=LAMP.y-m.y,d=Math.hypot(dx,dy)||1;m.x+=dx/d*150*dt;m.y+=dy/d*150*dt;if(d<m.rad){m.st=2;m.a=Math.atan2(dy,dx)+Math.PI}continue}
+      m.a+=dt*(2.2+30/m.rad);m.x=LAMP.x+Math.cos(m.a)*m.rad;m.y=LAMP.y+14+Math.sin(m.a)*m.rad*.55;continue;
+    }
+    if(m.st===1){m.w-=dt;if(m.w<=0){m.st=0;let t;do t=Math.floor(S.r()*NF);while(t===m.t);m.t=t}continue}
+    const f=S.fl[m.t],dx=f.x-m.x,dy=(f.y-8)-m.y,d=Math.hypot(dx,dy)||1;
+    m.x+=(dx/d*P.speed+Math.cos(m.ph*.13)*20)*dt;m.y+=(dy/d*P.speed+Math.sin(m.ph*.11)*24-(d>140?30:0))*dt;
+    if(d<9){S.visits++;if(m.carry>=0&&m.carry!==m.t){f.seeds++;S.polls++;S.ev.push(S.time)}m.carry=m.t;f.glow=1;m.st=1;m.w=.5+S.r()*.8;continue}
+    if(A>0){const ld=Math.hypot(m.x-LAMP.x,m.y-LAMP.y),I=1/(1+(ld/P.R)**2);if(S.r()<P.k*A*I*dt)m.st=3}
+  }
+  for(const f of S.fl)f.glow=Math.max(0,f.glow-dt*1.5);
+  S.time+=dt;
+}
+
+const cv=$('sim'),ctx=cv.getContext('2d');
+const pct=v=>lang==='en'?v+'%':'%'+v;
+$('oAmb').textContent=pct($('aAmb').value);
+let mode='off',fast=false,S=makeSim(Date.now()%100000,30),cmpRes=null;
+const attr=()=>mode==='off'?0:mode==='white'?1:(+$('aAmb').value)/100;
+function setMode(m){mode=m;for(const[id,v]of[['mOff','off'],['mWhite','white'],['mAmber','amber']])$(id).setAttribute('aria-pressed',String(m===v))}
+$('mOff').onclick=()=>setMode('off');$('mWhite').onclick=()=>setMode('white');$('mAmber').onclick=()=>setMode('amber');
+$('nMoth').oninput=e=>{$('oMoth').textContent=e.target.value;S=makeSim(Date.now()%100000,+e.target.value)};
+$('aAmb').oninput=e=>{$('oAmb').textContent=pct(e.target.value);if(cmpRes)cmpRes=null,$('cmp').innerHTML=''};
+$('bFast').onclick=()=>{fast=!fast;$('bFast').setAttribute('aria-pressed',String(fast))};
+$('bReset').onclick=()=>{S=makeSim(Date.now()%100000,+$('nMoth').value)};
+$('bCmp').onclick=()=>{
+  const n=+$('nMoth').value,a=(+$('aAmb').value)/100,out={};
+  for(const[k,A]of[['off',0],['white',1],['amber',a]]){let p=0,v=0;for(let sd=1;sd<=6;sd++){const T=makeSim(sd*977,n);for(let t=0;t<180;t+=.05)step(T,.05,A);p+=T.polls;v+=T.visits}out[k]={p:p/6,v:v/6}}
+  cmpRes=out;drawCmp();
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawCmp(){
+  const o=cmpRes,base=o.off.p||1,en=lang==='en';
+  const rows=[[en?'Dark (lamp off)':'Karanlık (kapalı)',o.off,'#7fd39a'],[en?'White LED':'Beyaz LED',o.white,'#e9f3ec'],['EcoSpectra',o.amber,'#f5a000']];
+  $('cmp').innerHTML='<b>'+(en?'Pollinations in 3 simulated minutes (average of 6 runs)':'3 simülasyon dakikasında tozlaşma (6 denemenin ortalaması)')+'</b>'+
+    rows.map(([l,r,c])=>{const pc=Math.round(r.p/base*100),ch=pc-100;return '<div class="row"><span>'+esc(l)+'</span><div class="track"><div class="fill" style="width:'+pc+'%;background:'+c+'"></div></div><b>'+Math.round(r.p)+(ch?' <small>('+(ch>0?'+':'−')+(en?Math.abs(ch)+'%':'%'+Math.abs(ch))+')</small>':'')+'</b></div>'}).join('')+
+    '<p class="note" style="margin:4px 0 0">'+(en?'Model result, not a measurement.':'Model sonucudur, ölçüm değildir.')+'</p>';
+}
+
+function size(){const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(w/2*d)}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const stars=Array.from({length:40},(_,i)=>{const r=rng(i+11);return[r()*W,r()*260,r()*1.4+.4]});
+const petal=['#f4f1e8','#f0d7e6','#e7f0d0'];
+function draw(){
+  const s=cv.width/W;ctx.setTransform(s,0,0,s,0,0);
+  const A=attr(),amber=mode==='amber';
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04110b');g.addColorStop(1,'#123423');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(233,243,236,.6)';for(const[x,y,r]of stars){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+  if(mode!=='off'){
+    const col=amber?'255,168,40':'255,250,238';
+    const rg=ctx.createRadialGradient(LAMP.x,LAMP.y,4,LAMP.x,LAMP.y,amber?380:440);rg.addColorStop(0,`rgba(${col},.42)`);rg.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+    const cg=ctx.createLinearGradient(0,LAMP.y,0,H);cg.addColorStop(0,`rgba(${col},.30)`);cg.addColorStop(1,`rgba(${col},0)`);
+    ctx.fillStyle=cg;ctx.beginPath();ctx.moveTo(LAMP.x-40,LAMP.y+6);ctx.lineTo(LAMP.x+40,LAMP.y+6);ctx.lineTo(LAMP.x+230,H);ctx.lineTo(LAMP.x-230,H);ctx.closePath();ctx.fill();
+  }
+  ctx.fillStyle='#0f2c1d';ctx.beginPath();ctx.moveTo(0,440);ctx.quadraticCurveTo(250,420,480,438);ctx.quadraticCurveTo(720,452,W,432);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+  // pole + lamp
+  ctx.fillStyle='#2b3a33';ctx.fillRect(600,100,12,345);ctx.strokeStyle='#2b3a33';ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(606,106);ctx.quadraticCurveTo(600,92,560,98);ctx.lineTo(500,104);ctx.stroke();
+  ctx.fillStyle='#8a9099';ctx.beginPath();ctx.roundRect(436,96,90,16,6);ctx.fill();
+  ctx.fillStyle=mode==='off'?'#3a4440':amber?'#ffb02e':'#fffaf0';ctx.fillRect(446,111,70,4);
+  if(amber){ctx.fillStyle='rgba(245,160,0,.85)';ctx.beginPath();ctx.roundRect(430,106,102,14,7);ctx.fill();ctx.strokeStyle='rgba(207,227,214,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(428,90,106,32,14);ctx.stroke()}
+  // flowers
+  for(const f of S.fl){
+    ctx.strokeStyle='#3fa463';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(f.x,f.y+30);ctx.lineTo(f.x,f.y);ctx.stroke();
+    if(f.glow>0){ctx.fillStyle=`rgba(127,211,154,${.35*f.glow})`;ctx.beginPath();ctx.arc(f.x,f.y,20,0,7);ctx.fill()}
+    ctx.fillStyle=petal[f.hue];for(let i=0;i<5;i++){const a=i/5*6.283-1.57;ctx.beginPath();ctx.arc(f.x+Math.cos(a)*7,f.y+Math.sin(a)*7,6,0,7);ctx.fill()}
+    ctx.fillStyle='#f5c400';ctx.beginPath();ctx.arc(f.x,f.y,4.5,0,7);ctx.fill();
+  }
+  // moths
+  for(const m of S.ms){
+    const fl=Math.abs(Math.sin(m.ph))*.8+.3;
+    ctx.save();ctx.translate(m.x,m.y);
+    ctx.fillStyle=m.st>=2?'#efe3c8':'#d9c9a8';
+    ctx.beginPath();ctx.ellipse(-5,0,7*fl,4,0,0,7);ctx.ellipse(5,0,7*fl,4,0,0,7);ctx.fill();
+    ctx.fillStyle='#a8966f';ctx.beginPath();ctx.ellipse(0,0,2,5,0,0,7);ctx.fill();
+    if(m.carry>=0&&m.st<2){ctx.fillStyle='#f5c400';ctx.beginPath();ctx.arc(0,6,2,0,7);ctx.fill()}
+    ctx.restore();
+  }
+  ctx.font='600 15px Figtree, sans-serif';ctx.fillStyle='rgba(233,243,236,.85)';
+  const en=lang==='en';
+  ctx.fillText(mode==='off'?(en?'lamp off':'lamba kapalı'):amber?'EcoSpectra':(en?'white LED':'beyaz LED'),540,82);
+  ctx.fillText(en?'flowers':'çiçekler',20,470);
+}
+let last=performance.now(),acc=0,uiT=0;
+function loop(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  let t=dt*(fast?3:1);while(t>0){const h=Math.min(.05,t);step(S,h,attr());t-=h}
+  draw();
+  uiT+=dt;if(uiT>.25){uiT=0;
+    const win=20;while(S.ev.length&&S.ev[0]<S.time-win)S.ev.shift();
+    const span=Math.min(win,S.time)||1;
+    $('sPol').textContent=Math.round(S.ev.length/span*60).toLocaleString(lang==='en'?'en-US':'tr-TR');
+    $('sTrap').textContent=S.ms.filter(m=>m.st>=2).length;
+    $('sVis').textContent=S.visits.toLocaleString(lang==='en'?'en-US':'tr-TR');
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otomatik amber filtre kapsülü</title>
+<meta name="claude:search" content="Sokak lambası armatürüne kelepçeyle takılan, güneş panelli ve motorlu otomatik amber filtre kapsülünün etkileşimli 3D modeli. Gündüz ve gece modu arasında geçiş yapılır, 24 saatlik döngü izlenir, elle ayarlı destek ayağı lambaya indirilir, menteşeli kapağın aletsiz montajı adım adım oynatılır, parçalar patlatılmış ve iç görünümde etiketlerle incelenir. Yanında tasarım düzeltmeleri, çalışma mantığı, ölçüler ve prototip parça listesi bulunur. Bilim yarışması projesi için ürün maketi ve mühendislik çizimi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121417);--panel:light-dark(#ffffff,#1b1e22);--ink:light-dark(#16181b,#eceae6);--mute:light-dark(#5d6168,#a3a7ad);--line:light-dark(#dcd9d3,#2e3238);--amber:#f5a000;--amberInk:light-dark(#8a5300,#ffc04d);--clear:light-dark(#2d6f9e,#8cc8f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:100vh}
+.stage{position:relative;height:100vh;position:sticky;top:0;overflow:hidden;background:#0b1020;display:flex;flex-direction:column}
+#c{display:block;width:100%;flex:1;min-height:0;touch-action:none}
+.head{position:absolute;left:16px;top:14px;right:16px;pointer-events:none;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.head h1{font-weight:800;font-size:clamp(24px,3.2vw,38px);line-height:1.05;margin:0 0 4px}
+.head p{margin:0;font-size:15px;opacity:.9;max-width:52ch}
+.status{display:inline-flex;gap:10px;flex-wrap:wrap;margin-top:10px;background:rgba(10,14,22,.62);border-radius:10px;padding:7px 12px;font-size:14px;text-shadow:none;backdrop-filter:blur(6px)}
+.status b{font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#0e131c;border-top:1px solid #222a36}
+.grp{display:flex;background:rgba(14,18,26,.78);border-radius:12px;padding:4px;gap:4px;backdrop-filter:blur(6px)}
+button{font:500 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#e9ecf1;cursor:pointer}
+button:hover{background:rgba(255,255,255,.1)}
+button[aria-pressed=true]{background:#fff;color:#12151a}
+button.am[aria-pressed=true]{background:var(--amber);color:#1a1200}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;line-height:1.25;color:#fff;background:rgba(12,15,22,.82);border-left:3px solid var(--amber);padding:4px 8px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-100%);transition:opacity .2s}
+.lbl small{display:block;color:#c9ced6;font-size:12px}
+.lbl.k{border-left-color:#8cc8f0}
+#labels.off .lbl{opacity:0}
+.step{margin-top:8px;max-width:48ch;background:rgba(245,160,0,.95);color:#1a1200;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.35;text-shadow:none}.step[hidden]{display:none}
+.sup{align-items:center;padding-inline-start:12px;color:#e9ecf1;font-size:15px}
+.sup input{width:120px;accent-color:var(--amber);min-height:44px;margin:0 4px}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:24px 22px 40px}
+aside h2{font-size:22px;line-height:1.15;margin:30px 0 10px;font-weight:800}
+aside h2:first-child{margin-top:0}
+aside p{margin:0 0 12px;color:var(--ink)}
+.fix{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fix li{border-top:1px solid var(--line);padding-top:10px}
+.fix .was{color:var(--mute);font-size:14px;display:block}
+.fix .now{display:block;margin-top:2px}
+.fix .now b{color:var(--amberInk)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--amber);color:#1a1200;font-weight:800;display:grid;place-items:center;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:start;padding:7px 6px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--mute)}
+td:last-child{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.big div{border-top:3px solid var(--amber);padding-top:6px}
+.big b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.big span{font-size:13px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6e0;font-size:15px}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.stage{height:72vh;min-height:460px;position:relative}aside{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){button{padding:0 10px;font-size:14px}.head p{font-size:14px}.status{font-size:13px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.lbl{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>if(/embed/.test(location.hash))document.documentElement.classList.add('embed')</script>
+<style>.embed aside,.embed .head h1,.embed .head p{display:none}.embed .app{grid-template-columns:minmax(0,1fr)}.embed .stage{height:100vh;min-height:0;position:relative}.embed body{background:#0b1020}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+<div class="stage" id="stage">
+  <div id="load">3D model yükleniyor…</div>
+  <canvas id="c" aria-label="Filtre kapsülünün 3D modeli; sürükleyerek döndürün, tekerlekle yakınlaştırın"></canvas>
+  <div id="labels"></div>
+  <div class="head">
+    <h1>Otomatik amber filtre kapsülü</h1>
+    <p>Mevcut sokak lambası armatürünü saran, güneş enerjili, motorlu filtre. Gece amber kabuk lambanın altına döner.</p>
+    <div class="status" id="status"></div>
+    <div class="step" id="step" hidden aria-live="polite"></div>
+  </div>
+  <div class="bar">
+    <div class="grp" role="group" aria-label="Montaj">
+      <button id="bInst" class="am" aria-pressed="false">Montajı göster</button>
+      <button id="bPrev" aria-label="Önceki montaj adımı">Geri</button>
+      <button id="bNext" aria-label="Sonraki montaj adımı">İleri</button>
+    </div>
+    <div class="grp" role="group" aria-label="Mod">
+      <button id="bDay" aria-pressed="true">Gündüz</button>
+      <button id="bNight" class="am" aria-pressed="false">Gece</button>
+      <button id="bCycle" aria-pressed="false">24 saat döngüsü</button>
+    </div>
+    <div class="grp" role="group" aria-label="Görünüm">
+      <button id="bExp" aria-pressed="false">Patlatılmış</button>
+      <button id="bX" aria-pressed="false">İç görünüm</button>
+      <button id="bLbl" aria-pressed="true">Etiketler</button>
+    </div>
+    <div class="grp sup" role="group" aria-label="Destek ayarı">
+      <label for="sup" id="supL">Destek ayarı</label><input id="sup" type="range" min="0" max="100" value="100" aria-label="Destek ayağını indir veya kaldır">
+      <button id="bSeat">Ayağı kaldır</button>
+    </div>
+    <div class="grp" role="group" aria-label="Kamera">
+      <button id="cNear">Yakın</button>
+      <button id="cSide">Yandan</button>
+      <button id="cUnder">Alttan</button>
+      <button id="cStreet">Sokak</button>
+    </div>
+  </div>
+</div>
+
+<aside>
+  <h2>Ürün olarak: tek kişi, aletsiz takılır</h2>
+  <p>Kapalı bir tüp, lamba sökülmeden takılamaz; çünkü direk kolu tüpün içinden geçer. Bu yüzden kapsül menteşeyle ikiye açılıyor ve lambanın etrafına kapanıyor. <b>Montajı göster</b> butonu bu adımları 3D olarak oynatır.</p>
+  <ol class="steps">
+    <li><span>Kapsül açık gelir: alt kapak ve kelepçenin alt çenesi açık, amber kabuk üstte park halinde.</span></li>
+    <li><span>Taşıma sapından tutup lambanın üstüne indir. Kol, arka kapaktaki kauçuk contalı yuvaya oturur.</span></li>
+    <li><span>Topuzu çevir: destek ayağı lambaya oturur, kapsül kendi ağırlığını taşır ve eller serbest kalır.</span></li>
+    <li><span>Alt kapağı kapat: tüp ve kelepçe tek hareketle kapanır.</span></li>
+    <li><span>Üç mandalı ve kelepçe kolunu bastır. Kablo yok, lambaya delik yok, alet yok.</span></li>
+  </ol>
+  <p class="note">Ürünü kolay takılır yapan kararlar: elektronik, motor ve panelin hepsi üst gövdede olduğu için menteşeden kablo geçmez. Kelepçe kauçuk adaptörlerle Ø42–76 mm kollara uyar. Amber kabuğun uçlarındaki halkalar tam çember değil, C şeklindedir; böylece alt taraf montaj sırasında tamamen açık kalır.</p>
+
+  <h2>Eski çizimde ne yanlıştı, ne değişti?</h2>
+  <ul class="fix">
+    <li><span class="was">Kapsül sadece kelepçeden tutuyordu; bütün ağırlık tek noktada, kola asılı kalıyordu.</span>
+      <span class="now"><b>Yeni:</b> güneş panelinin önünde, omurgaya bağlı tek bir ayarlı destek ayağı var. Topuz elle çevrilince vida, çatallı ayağı aşağı indirir ve iki kauçuk ped armatürün üstüne oturur. Kelepçe arkadan, ayak önden tuttuğu için kapsülün ağırlık merkezi iki desteğin arasında kalır. Ağırlık artık kelepçe ile lambanın gövdesi arasında paylaşılıyor; kapsül sarkmıyor, kendi etrafında dönmüyor. 0–40 mm boşluğa göre ayarlanır, böylece farklı yükseklikteki lambalara uyar.</span></li>
+    <li><span class="was">Destek ayağı dönen kabuğa çarpardı.</span>
+      <span class="now"><b>Çözüm:</b> amber kabuk sadece LED bölümünü kapatacak kadar kısaltıldı. Ayak kabuğun ön ucunun dışından iner ve armatürün ön kenarına basar.</span></li>
+    <li><span class="was">Kapsül direk kolunun üstünde duruyordu; lamba kapsülün içinde değil, kapsülün kendisi lamba gibiydi.</span>
+      <span class="now"><b>Şimdi:</b> kapsül mevcut armatürün tamamını sarıyor. Kelepçe, kolun armatüre girdiği yerden tutuyor. Lamba değiştirilmiyor, sadece dışına takılıyor.</span></li>
+    <li><span class="was">Bütün tüp dönüyordu ve güneş paneli dönen parçanın üstündeydi.</span>
+      <span class="now"><b>Şimdi:</b> dış tüp ve panel sabit. İçeride sadece hafif, yarım amber kabuk dönüyor. Rüzgâr, buz ve kir motoru zorlamıyor, conta sorunu yok.</span></li>
+    <li><span class="was">Motor ve aktarma yoktu; neyin neyi döndürdüğü belli değildi.</span>
+      <span class="now"><b>Şimdi:</b> arka gövdede redüktörlü motor, pinyon ve kabuğun ucunda çember dişli var. Kabuk 180° döner, iki Hall sensörü uç konumda motoru durdurur.</span></li>
+    <li><span class="was">Gece/gündüz sensörü görünmüyordu; lambanın altında olsa lambanın kendi ışığını görürdü.</span>
+      <span class="now"><b>Şimdi:</b> sensör en üstte, siperlikli ve gökyüzüne bakıyor. Güneş panelinin voltajı ikinci sensör olarak kullanılıyor.</span></li>
+    <li><span class="was">Armatürün ısısı kapalı tüpte birikirdi.</span>
+      <span class="now"><b>Şimdi:</b> üst omurgada havalandırma panjuru, ön kapakta alt tahliye delikleri var. Sıcak hava yukarıdan çıkar, su aşağıdan akar.</span></li>
+  </ul>
+
+  <h2>Nasıl çalışır?</h2>
+  <ol class="steps">
+    <li><span>Panel gündüz bataryayı şarj eder; aynı anda panel voltajı ve ışık sensörü ortamı ölçer.</span></li>
+    <li><span>Işık 20 lux'un altına düşüp 10 dakika öyle kalırsa mikrodenetleyici "gece" der. Gecikme, bulut ve araba farı yüzünden yanlış geçişi önler.</span></li>
+    <li><span>Motor sürücüsü motoru çalıştırır, pinyon çember dişliyi çevirir, amber kabuk yaklaşık 10 saniyede lambanın altına iner.</span></li>
+    <li><span>Hall sensörü mıknatısı görünce motor durur. Sistem uyku moduna geçer, akım neredeyse sıfıra iner.</span></li>
+    <li><span>Sabah ışık 50 lux'u geçince kabuk geri yukarı döner; amber kabuk gündüz güneşten (UV) korunur.</span></li>
+  </ol>
+  <div class="big">
+    <div><b>180°</b><span>dönüş, günde 2 kez</span></div>
+    <div><b>~10 s</b><span>bir geçiş süresi</span></div>
+    <div><b>~0,1 Wh</b><span>günlük enerji</span></div>
+  </div>
+  <p class="note">Enerji hesabı: motor 5 W × 10 s × 2 ≈ 0,03 Wh, uyku akımı 1 mA × 3,7 V × 24 sa ≈ 0,09 Wh. 1–2 W'lık küçük bir panel fazlasıyla yeter.</p>
+
+  <h2>Ölçüler (örnek, armatüre göre ayarlanır)</h2>
+  <table class="stack">
+    <thead><tr><th>Parça</th><th>Ölçü</th><th>Malzeme</th></tr></thead>
+    <tbody id="dims"></tbody>
+  </table>
+
+  <h2>Prototip parça listesi</h2>
+  <table class="stack">
+    <thead><tr><th>Parça</th><th>Görev</th><th>Örnek</th></tr></thead>
+    <tbody id="bom"></tbody>
+  </table>
+  <p class="note">Ölçüler ve parçalar örnek değerlerdir; kendi maketinize göre değiştirin.</p>
+
+  <h2>Jüri sorularına hazırlık</h2>
+  <details><summary>Bakım nasıl yapılır?</summary><p>Mandallar açılınca alt kapak menteşeden aşağı sarkar. Tüpün içi silinir, batarya üst gövdeden değiştirilir; kapsülü lambadan sökmek gerekmez.</p></details>
+  <details><summary>Çalınırsa ya da sökülürse?</summary><p>Mandallardan birine özel uçlu bir güvenlik vidası konur. Montajcı bu vidayı kendi ucuyla birkaç saniyede sıkar, sıradan biri açamaz.</p></details>
+  <details><summary>Kapsül ağır, kelepçe yeter mi?</summary><p>Tek başına kelepçe, ağırlığı kolun ucuna asar ve kapsül zamanla sarkar ya da dönebilir. Destek ayağı sayesinde yük iki noktaya (kelepçe ve lamba gövdesi) dağılır. Ağırlığı azaltmak için dış tüp 2 mm polikarbonattan, gövde ise boşluklu 3D baskıdan yapılabilir.</p></details>
+  <details><summary>Neden direkt amber LED takmıyorsunuz?</summary><p>Şehirlerde binlerce beyaz LED armatür zaten takılı ve yıllarca çalışacak. Kapsül onları sökmeden, kelepçeyle dışarıdan dönüştürür; armatür değiştirmekten çok daha ucuz ve hızlı.</p></details>
+  <details><summary>Gündüz neden saydam kısım alta geliyor?</summary><p>Gündüz lamba sönük olduğu için alttaki parçanın önemi yok; asıl amaç amber filtreyi güneşten korumak. Amber kabuk gündüz üst omurganın altında gölgede durur, UV'den solmaz. Sis veya kapalı havada lamba gündüz yanarsa da beyaz ışık verir.</p></details>
+  <details><summary>Amber ışık neden daha iyi?</summary><p>Amber filtre ışığın mavi kısmını keser. Mavi ışık böcekleri ve gece hayvanlarını daha çok çeker, gökyüzü parlamasını (ışık kirliliği) artırır ve insanlarda melatonini daha çok baskılar.</p></details>
+  <details><summary>Motor bozulursa ne olur?</summary><p>Redüktörlü motor kolay kolay geri dönmediği için kabuk büyük olasılıkla son konumunda kalır. Lamba her durumda ışık vermeye devam eder; kapsül lambanın çalışmasına karışmaz. Bakımda mandallar açılıp kabuk elle doğru konuma getirilebilir.</p></details>
+  <details><summary>Fikir: daha akıllı mod</summary><p>Akşam trafiği yoğunken (gün batımından gece yarısına) beyaz, gece yarısından sabaha amber. Sensör ve saat aynı kartta olduğu için sadece yazılım değişikliği gerekir.</p></details>
+</aside>
+</div>
+
+<script type="module">
+{
+const dims=[
+ ['Dış tüp','Ø400 × 820 mm, 300° yay','UV dayanımlı polikarbonat, 3 mm'],
+ ['Dönen kabuk','Ø360 × 515 mm, 180° yarım tüp','Amber polikarbonat veya amber filtre film'],
+ ['Alt kapak','Ø400 yarım tüp + yarım uç kapaklar','Menteşeli, 3 mandallı'],
+ ['Destek ayağı','1 adet, çatallı, 40 mm ayar boyu','M8 vida, yıldız topuz, kontra somun, EPDM kauçuk ped'],
+ ['Üst omurga','840 × 200 mm','Alüminyum, panjurlu'],
+ ['Arka gövde + kelepçe','Ø430 × 120 mm, kol Ø42–76 mm','ASA/PETG baskı veya alüminyum'],
+ ['Güneş paneli','450 × 320 mm, 25° eğik','Monokristal, 6 V'],
+];
+const bom=[
+ ['Güneş paneli','Enerji + ikinci gece/gündüz sensörü','6 V 2 W mini panel'],
+ ['Şarj devresi','Bataryayı güvenle şarj eder','CN3791 (MPPT) veya TP4056'],
+ ['Batarya','Gece ve bulutlu günler için','2 × 18650 Li-ion'],
+ ['Mikrodenetleyici','Karar verir, uyur','ATtiny85 / Arduino Nano'],
+ ['Işık sensörü','Ortam ışığı (lux)','BH1750 veya LDR'],
+ ['Motor','Kabuğu döndürür','N20 redüktörlü, 6 V 30 rpm'],
+ ['Motor sürücü','Yön değiştirme','DRV8833'],
+ ['Dişliler','12 diş pinyon, 120 diş çember (1:10)','3D baskı'],
+ ['Konum sensörü','Uç konumları algılar','2 × A3144 Hall + mıknatıs'],
+ ['Rulman makaraları','Kabuğu taşır','6 × 608 rulman'],
+ ['Menteşe + mandallar','Aletsiz açma ve kapama','1 piyano menteşe + 3 paslanmaz mandal'],
+ ['Hızlı kelepçe','Kolu sarar','Kam kollu kelepçe + Ø42/48/60/76 mm kauçuk adaptörler'],
+ ['Destek mekanizması','Ağırlığı lambanın gövdesine aktarır','M8 vida + yıldız topuz + kontra somun + 2 kauçuk ped'],
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=/en/.test(location.hash)?'en':'tr';
+const T={tr:{bInst:'Montajı göster',bInstOn:'Montajı kapat',bPrev:'Geri',bNext:'İleri',bDay:'Gündüz',bNight:'Gece',bCycle:'24 saat döngüsü',bExp:'Patlatılmış',bX:'İç görünüm',bLbl:'Etiketler',supL:'Destek ayarı',seatUp:'Ayağı kaldır',seatDown:'Lambaya oturt',cNear:'Yakın',cSide:'Yandan',cUnder:'Alttan',cStreet:'Sokak',time:'Saat',amb:'Ortam',shell:'Amber kabuk',down:'altta (amber ışık)',up:'üstte, gölgede (beyaz ışık)',turn:'dönüyor…',sup:'Destek',seated:'lambaya oturdu',free:'boşta',step:'Adım',loc:'tr-TR'},
+ en:{bInst:'Show installation',bInstOn:'Close installation',bPrev:'Back',bNext:'Next',bDay:'Day',bNight:'Night',bCycle:'24-hour cycle',bExp:'Exploded',bX:'X-ray',bLbl:'Labels',supL:'Support',seatUp:'Raise leg',seatDown:'Seat on lamp',cNear:'Close',cSide:'Side',cUnder:'Below',cStreet:'Street',time:'Time',amb:'Ambient',shell:'Amber shell',down:'below (amber light)',up:'on top, shaded (white light)',turn:'rotating…',sup:'Support',seated:'seated on lamp',free:'raised',step:'Step',loc:'en-US'}};
+const tx=k=>T[lang][k];
+document.getElementById('dims').innerHTML=dims.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+document.getElementById('bom').innerHTML=bom.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+
+const THREE=await import('three');
+const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+document.getElementById('load').remove();
+
+const stage=document.getElementById('stage'),canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,1,0.05,200);
+const controls=new OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.minDistance=0.5;controls.maxDistance=25;controls.maxPolarAngle=Math.PI*0.95;
+
+const CY=6.2, CX=1.9, LEDX=1.97; // capsule axis height, capsule centre x, LED module centre x
+const M=(o)=>new THREE.MeshStandardMaterial(o);
+const mDark=M({color:0x4a5058,roughness:.55,metalness:.4});
+const mAlu=M({color:0x9aa1aa,roughness:.35,metalness:.85});
+const mPole=M({color:0x3b4047,roughness:.6,metalness:.5});
+const mSteel=M({color:0xc9ced4,roughness:.25,metalness:.95});
+const mHousing=M({color:0x59606a,roughness:.5,metalness:.35,transparent:true,opacity:1});
+const mTube=new THREE.MeshPhysicalMaterial({color:0xe8f4ff,roughness:.05,metalness:0,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false,clearcoat:1});
+const mAmber=new THREE.MeshPhysicalMaterial({color:0xffa514,roughness:.25,transparent:true,opacity:.62,side:THREE.DoubleSide,depthWrite:false,emissive:0xff8a00,emissiveIntensity:0});
+const add=(p,geo,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);p.add(m);return m};
+const cylX=(r,l,seg=40)=>new THREE.CylinderGeometry(r,r,l,seg).rotateZ(Math.PI/2);
+
+// ---------- environment ----------
+const hemi=new THREE.HemisphereLight(0xcfe6ff,0x3a4a2a,1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff2dd,2.2);sun.position.set(-8,14,10);scene.add(sun);
+const moon=new THREE.DirectionalLight(0x8090c0,0);moon.position.set(6,12,-8);scene.add(moon);
+const fill=new THREE.PointLight(0xc8d4ff,0,0,0);camera.add(fill);scene.add(camera);
+const inner=new THREE.PointLight(0xfff3e4,0,1.4,1.2);inner.position.set(1.97,6.2-.09,0);scene.add(inner);
+const ground=add(scene,new THREE.PlaneGeometry(80,80),M({color:0x3d5a2c,roughness:1}));ground.rotation.x=-Math.PI/2;
+const path=add(scene,new THREE.PlaneGeometry(60,3.2),M({color:0x6d6a66,roughness:.95}),2,0.01,1.6);path.rotation.x=-Math.PI/2;
+for(const z of[0,3.2])add(scene,new THREE.BoxGeometry(60,.08,.12),M({color:0x9a958d,roughness:.9}),2,.04,z);
+const treeMat=M({color:0x24401f,roughness:1}),trunkMat=M({color:0x3a2c20,roughness:1});
+[[-5,-4],[-1,-5.5],[4,-4.5],[8,-5],[11,-3.5],[-8,-2],[6,7],[-3,7.5],[12,6.5]].forEach(([x,z],i)=>{
+  const h=2.2+(i%3)*.6;add(scene,new THREE.CylinderGeometry(.12,.18,h,8),trunkMat,x,h/2,z);
+  add(scene,new THREE.IcosahedronGeometry(1.4+(i%2)*.5,1),treeMat,x,h+1,z);
+});
+// pole + arm
+add(scene,new THREE.CylinderGeometry(.07,.11,5.9,24),mPole,0,2.95,0);
+add(scene,new THREE.CylinderGeometry(.2,.24,.4,24),mPole,0,.2,0);
+const armCurve=new THREE.CatmullRomCurve3([[0,5.8],[0,6.08],[.14,6.26],[.45,6.22],[.8,6.2],[1.6,6.2]].map(([x,y])=>new THREE.Vector3(x,y,0)));
+add(scene,new THREE.TubeGeometry(armCurve,60,.038,16),mPole);
+
+// ---------- existing luminaire (cobra-head) ----------
+const gLum=new THREE.Group();scene.add(gLum);
+add(gLum,new THREE.BoxGeometry(.71,.07,.26),M({color:0x80868e,roughness:.45,metalness:.6}),1.905,CY+.005,0);
+add(gLum,cylX(.05,.1,20),mPole,1.56,CY,0);
+add(gLum,new THREE.BoxGeometry(.16,.004,.22),M({color:0x5c6168,roughness:.5,metalness:.5}),1.64,CY+.042,0); // driver compartment lid
+for(let i=0;i<9;i++)add(gLum,new THREE.BoxGeometry(.46,.045,.008),mAlu,LEDX,CY+.06,-.11+i*.0275);
+const ledCv=document.createElement('canvas');ledCv.width=256;ledCv.height=104;{const g=ledCv.getContext('2d');g.fillStyle='#111';g.fillRect(0,0,256,104);g.fillStyle='#fff';for(let r=0;r<4;r++)for(let c=0;c<10;c++){g.beginPath();g.arc(16+c*25,16+r*24,7,0,7);g.fill()}}
+const ledTex=new THREE.CanvasTexture(ledCv);ledTex.colorSpace=THREE.SRGBColorSpace;
+const mLed=M({color:0x222222,emissive:0xffffff,emissiveMap:ledTex,emissiveIntensity:0,roughness:.3});
+const led=add(gLum,new THREE.PlaneGeometry(.42,.2),mLed,LEDX,CY-.031,0);led.rotation.x=Math.PI/2;
+add(gLum,new THREE.BoxGeometry(.46,.012,.23),M({color:0xdfe4ea,roughness:.1,transparent:true,opacity:.35}),LEDX,CY-.036,0);
+
+// spotlight + beam
+const spot=new THREE.SpotLight(0xfff4e6,0,22,1.05,.65,1.2);spot.position.set(LEDX,CY-.05,0);spot.target.position.set(LEDX+.3,0,.9);scene.add(spot,spot.target);
+const beamGeo=new THREE.ConeGeometry(4.2,CY-.05,48,1,true);beamGeo.translate(0,-(CY-.05)/2,0);
+const mBeam=new THREE.MeshBasicMaterial({color:0xfff4e6,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+const beam=add(scene,beamGeo,mBeam,CX,CY-.05,0);beam.rotation.x=-.15;
+const pool=add(scene,new THREE.CircleGeometry(3.6,48),new THREE.MeshBasicMaterial({color:0xfff4e6,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),CX+.3,.02,1);pool.rotation.x=-Math.PI/2;
+
+// ---------- capsule ----------
+// Product = upper body (spine, panel, electronics, motor, support) + hinged lower door.
+// The arm enters through a notch on the split line, so the capsule closes around a mounted lamp.
+const R_TUBE=.2,R_SHELL=.18,X0=1.48,X1=2.3,LEN=X1-X0,MID=(X0+X1)/2,HR=.215;
+const gCap=new THREE.Group();scene.add(gCap);
+const mRub=M({color:0x17191c,roughness:.95});
+const mKnob=M({color:0xe0a020,roughness:.45,metalness:.1});
+const grp=(p=gCap)=>{const g=new THREE.Group();p.add(g);return g};
+// upper half-disc (optionally with a notch for the arm), extruded along x; flip with rotation.x=PI for the lower half
+function halfDisc(R,notch,depth){
+  const s=new THREE.Shape();s.moveTo(R,0);s.absarc(0,0,R,0,Math.PI,false);
+  if(notch>0){s.lineTo(-notch,0);s.absarc(0,0,notch,Math.PI,0,true)}
+  s.lineTo(R,0);
+  const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:32});
+  g.translate(0,0,-depth/2);g.rotateY(Math.PI/2);return g;
+}
+const halfArc=(r,t)=>new THREE.TorusGeometry(r,t,8,40,Math.PI).rotateY(Math.PI/2);
+const lower=m=>{m.rotation.x=Math.PI;m.position.y=2*CY-m.position.y;m.position.z=-m.position.z;return m};
+
+// hinged lower door: pivot on the back side (z = -HR) at the split line
+const gDoorPiv=grp();gDoorPiv.position.set(0,CY,-HR);
+const gDoor=grp(gDoorPiv);gDoor.position.set(0,-CY,HR);
+
+// outer tube: upper body keeps the two 60° side strips, the door is the lower 180°
+const gTube=grp();
+for(const t0 of[Math.PI,5*Math.PI/3])add(gTube,new THREE.CylinderGeometry(R_TUBE,R_TUBE,LEN,24,1,true,t0,Math.PI/3).rotateZ(-Math.PI/2),mTube,MID,CY,0);
+add(gDoor,new THREE.CylinderGeometry(R_TUBE,R_TUBE,LEN,48,1,true,0,Math.PI).rotateZ(-Math.PI/2),mTube,MID,CY,0);
+// seam rails along the split line
+for(const s of[1,-1]){
+  add(gTube,new THREE.BoxGeometry(LEN,.01,.014),mAlu,MID,CY+.005,s*(R_TUBE+.002));
+  add(gDoor,new THREE.BoxGeometry(LEN,.01,.014),mAlu,MID,CY-.005,s*(R_TUBE+.002));
+}
+// hinge knuckles (alternating body / door)
+for(let i=0;i<8;i++){const x=X0-.1+i*(LEN+.12)/8+.05;add(i%2?gDoor:gTube,cylX(.009,(LEN+.12)/8-.006,12),mSteel,x,CY,-HR-.002)}
+
+// rotating amber half-shell (parked on top in daytime and for installation)
+const gDrumHold=grp();gDrumHold.position.set(0,CY,0);
+const gDrum=new THREE.Group();gDrumHold.add(gDrum);
+const SX0=1.70,SX1=2.215,RING=[SX0+.012,SX1-.008];
+const shellGeo=new THREE.CylinderGeometry(R_SHELL,R_SHELL,SX1-SX0,64,1,true,Math.PI,Math.PI).rotateZ(-Math.PI/2);
+const shell=add(gDrum,shellGeo,mAmber,(SX0+SX1)/2,0,0);
+const mRing=M({color:0xb07a1c,roughness:.4,metalness:.6});
+for(const x of RING)add(gDrum,halfArc(R_SHELL,.006),mRing,x,0,0);   // C-rings, not full rings: the bottom stays open
+// gear arc (200°) on an annular plate at the rear edge of the shell
+const gearX=SX0+.005,GR=.15;
+add(gDrum,new THREE.RingGeometry(GR,R_SHELL,48,1,-Math.PI/18,Math.PI*10/9).rotateY(Math.PI/2),M({color:0xb07a1c,roughness:.4,metalness:.6,side:THREE.DoubleSide}),gearX,0,0);
+for(let i=0;i<=66;i++){const a=(-100+i*200/66)*Math.PI/180;const t=add(gDrum,new THREE.BoxGeometry(.012,.01,.006),mSteel,gearX,Math.cos(a)*(GR+.004),Math.sin(a)*(GR+.004));t.rotation.x=-a}
+const magnet=add(gDrum,new THREE.BoxGeometry(.02,.012,.02),M({color:0xc0242b,roughness:.4}),gearX+.02,0,R_SHELL+.004);
+
+// rear housing (upper half in body, lower half in door) with a notch for the arm
+const gRear=grp();
+const rearGeo=halfDisc(HR,.048,.12);
+const housing=add(gRear,rearGeo,mHousing,X0-.06,CY,0);
+lower(add(gDoor,rearGeo,mHousing,X0-.06,CY,0));
+add(gRear,halfArc(.046,.006),mRub,X0-.121,CY,0);lower(add(gDoor,halfArc(.046,.006),mRub,X0-.121,CY,0)); // rubber grommet
+// quick-release clamp: upper jaw on the body, lower jaw on the door, closed by a cam lever
+const clampX=1.3;
+const jawGeo=new THREE.CylinderGeometry(.058,.058,.1,32,1,true,0,Math.PI).rotateZ(Math.PI/2);
+const mJaw=M({color:0x4a5058,roughness:.55,metalness:.4,side:THREE.DoubleSide});
+const padGeo=new THREE.CylinderGeometry(.045,.045,.09,32,1,true,0,Math.PI).rotateZ(Math.PI/2);
+const mPad=M({color:0x17191c,roughness:.95,side:THREE.DoubleSide});
+add(gRear,jawGeo,mJaw,clampX,CY,0);add(gRear,padGeo,mPad,clampX,CY,0);
+lower(add(gDoor,jawGeo,mJaw,clampX,CY,0));lower(add(gDoor,padGeo,mPad,clampX,CY,0));
+const neckGeo=halfDisc(.07,.045,.06);
+add(gRear,neckGeo,mHousing,clampX+.075,CY,0);lower(add(gDoor,neckGeo,mHousing,clampX+.075,CY,0));
+for(const s of[1,-1]){
+  add(gRear,new THREE.BoxGeometry(.1,.012,.03),mJaw,clampX,CY+.006,s*.07);
+  add(gDoor,new THREE.BoxGeometry(.1,.012,.03),mJaw,clampX,CY-.006,s*.07);
+}
+const lever=new THREE.Group();lever.position.set(clampX+.05,CY+.012,.082);gRear.add(lever);
+add(lever,new THREE.BoxGeometry(.12,.012,.016),mKnob,-.06,.006,0);
+add(lever,new THREE.CylinderGeometry(.008,.008,.022,12).rotateX(Math.PI/2),mSteel);
+
+// electronics: all in the upper body, so no wire crosses the hinge
+const gElec=new THREE.Group();gRear.add(gElec);
+const PIN=80*Math.PI/180,PR=GR+.008+.018,PY=Math.cos(PIN)*PR,PZ=Math.sin(PIN)*PR;
+add(gElec,cylX(.02,.07,24),M({color:0xd0d4d8,metalness:.9,roughness:.3}),X0-.07,CY+PY,PZ);
+add(gElec,new THREE.BoxGeometry(.03,.04,.04),M({color:0xd9b54a,metalness:.7,roughness:.35}),X0-.03,CY+PY,PZ);
+const shaftL=gearX-(X0-.015);
+add(gElec,cylX(.004,shaftL,10),mSteel,X0-.015+shaftL/2,CY+PY,PZ);
+add(gElec,cylX(.018,.014,12),mSteel,gearX,CY+PY,PZ);
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;add(gElec,new THREE.BoxGeometry(.014,.008,.006),mSteel,gearX,CY+PY+Math.cos(a)*.02,PZ+Math.sin(a)*.02).rotation.x=-a}
+const batt=new THREE.Group();gElec.add(batt);
+for(const z of[-.06,-.11])add(batt,cylX(.018,.065,20),M({color:0x2f7dd1,roughness:.5}),X0-.07,CY+.12,z);
+add(gElec,new THREE.BoxGeometry(.008,.07,.14),M({color:0x1f7a3a,roughness:.6}),X0-.1,CY+.07,-.02);
+add(gElec,new THREE.BoxGeometry(.006,.02,.03),M({color:0x111,roughness:.5}),X0-.095,CY+.08,0);
+for(const s of[1,-1])add(gElec,new THREE.BoxGeometry(.012,.02,.02),M({color:0x222,roughness:.5}),gearX+.02,CY+.012,s*(R_SHELL+.016));
+// rollers: 3 per end in the body, 3 per end in the door
+const rollers=[];
+for(const x of RING)for(const a of[-Math.PI/3,0,Math.PI/3,2*Math.PI/3,Math.PI,4*Math.PI/3]){
+  const up=Math.cos(a)>0;
+  rollers.push(add(up?gTube:gDoor,cylX(.014,.016,16),mSteel,x,CY+Math.cos(a)*(R_SHELL+.02),Math.sin(a)*(R_SHELL+.02)));
+}
+
+// front cap: upper half in body, lower half (vents + drain holes) in door
+const gFront=grp();
+const frontGeo=halfDisc(.205,0,.03);
+add(gFront,frontGeo,mHousing,X1+.015,CY,0);lower(add(gDoor,frontGeo,mHousing,X1+.015,CY,0));
+for(let i=0;i<4;i++)add(gDoor,new THREE.BoxGeometry(.034,.012,.1),M({color:0x0d0f12}),X1+.015,CY-.13+i*.024,0);
+for(const z of[-.06,0,.06])add(gDoor,new THREE.CylinderGeometry(.006,.006,.035,10),M({color:0x0d0f12}),X1+.015,CY-.19,z);
+
+// over-centre latches on the front side (keeper on the body, lever on the door)
+const latches=[];
+for(const x of[X0-.06,MID,X1+.015]){
+  add(gTube,new THREE.BoxGeometry(.03,.012,.012),mSteel,x,CY+.018,R_TUBE+.016+(x===MID?0:HR-R_TUBE));
+  const zz=(x===MID?R_TUBE:HR)+.014;
+  add(gDoor,new THREE.BoxGeometry(.034,.024,.012),mDark,x,CY-.02,zz);
+  const lv=new THREE.Group();lv.position.set(x,CY-.022,zz+.006);gDoor.add(lv);
+  add(lv,new THREE.BoxGeometry(.028,.05,.007),mKnob,0,.025,0);
+  latches.push(lv);
+}
+
+// top spine + solar + sensor (fixed)
+const gTop=grp();
+const spineW=2*R_TUBE*Math.sin(Math.PI/6)+.02;
+add(gTop,new THREE.BoxGeometry(LEN+.12,.03,spineW),mAlu,MID-.05,CY+R_TUBE*Math.cos(Math.PI/6)+.012,0);
+for(let i=0;i<14;i++)add(gTop,new THREE.BoxGeometry(.025,.004,spineW-.06),M({color:0x15181c}),X0+.06+i*.05,CY+R_TUBE*Math.cos(Math.PI/6)+.028,0);
+const sCv=document.createElement('canvas');sCv.width=320;sCv.height=200;{const g=sCv.getContext('2d');g.fillStyle='#0f1d38';g.fillRect(0,0,320,200);g.strokeStyle='#5b7bb3';g.lineWidth=2;for(let x=0;x<=320;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,200);g.stroke()}for(let y=0;y<=200;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(320,y);g.stroke()}g.strokeStyle='#2b4270';g.lineWidth=1;for(let x=20;x<320;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,200);g.stroke()}}
+const sTex=new THREE.CanvasTexture(sCv);sTex.colorSpace=THREE.SRGBColorSpace;
+const PX=1.91;
+const gPanel=new THREE.Group();gTop.add(gPanel);gPanel.position.set(PX,CY+.31,0);gPanel.rotation.x=-.44;
+add(gPanel,new THREE.BoxGeometry(.45,.022,.32),mAlu);
+add(gPanel,new THREE.BoxGeometry(.43,.004,.3),M({map:sTex,roughness:.2,metalness:.3}),0,.012,0);
+for(const x of[-.16,.16])for(const z of[-.08,.08])add(gTop,new THREE.BoxGeometry(.02,.09+z*.45,.02),mAlu,PX+x,CY+.25+z*.22,z);
+// carry handle on the spine (for lifting from the bucket truck)
+add(gTop,new THREE.TorusGeometry(.04,.007,8,24,Math.PI).rotateY(Math.PI/2),mDark,X0+.03,CY+.2,0);
+
+// adjustable support leg: hand knob -> screw -> yoke -> 2 legs -> rubber pads on the luminaire top
+const SUPX=[2.235],TRAVEL=.04,sups=[];
+for(const x of SUPX){
+  for(const z of[-.11,.11])add(gTop,new THREE.BoxGeometry(.03,.11,.014),mAlu,x,CY+.255,z);
+  add(gTop,new THREE.BoxGeometry(.034,.016,.236),mAlu,x,CY+.31,0);
+  add(gTop,new THREE.CylinderGeometry(.013,.013,.024,6),mSteel,x,CY+.31,0);
+  for(const z of[-.07,.07])add(gTop,new THREE.BoxGeometry(.022,.004,.016),M({color:0x0d0f12}),x,CY+.201,z);
+  const mv=new THREE.Group();gTop.add(mv);
+  add(mv,new THREE.BoxGeometry(.03,.015,.17),mDark,x,CY+.235,0);
+  for(const z of[-.07,.07]){
+    add(mv,new THREE.BoxGeometry(.014,.1755,.012),mSteel,x,CY+.14,z);
+    add(mv,new THREE.BoxGeometry(.045,.012,.05),mRub,x,CY+.046,z);
+  }
+  add(mv,new THREE.CylinderGeometry(.006,.006,.12,12),mSteel,x,CY+.295,0);
+  const knob=new THREE.Group();knob.position.set(x,CY+.362,0);mv.add(knob);
+  add(knob,new THREE.CylinderGeometry(.022,.022,.016,24),mKnob);
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;add(knob,new THREE.CylinderGeometry(.009,.009,.016,12),mKnob,Math.cos(a)*.024,0,Math.sin(a)*.024)}
+  add(mv,new THREE.CylinderGeometry(.011,.011,.008,6),mSteel,x,CY+.327,0);
+  sups.push({mv,knob});
+}
+// light sensor with hood
+const sensX=X1+.03,sensY=CY+R_TUBE*Math.cos(Math.PI/6)+.045;
+add(gTop,new THREE.CylinderGeometry(.02,.022,.025,20),mDark,sensX,sensY,0);
+add(gTop,new THREE.SphereGeometry(.016,20,10,0,Math.PI*2,0,Math.PI/2),M({color:0xf2f6fa,roughness:.1,transparent:true,opacity:.85}),sensX,sensY+.012,0);
+const hood=add(gTop,new THREE.CylinderGeometry(.034,.034,.012,24),mDark,sensX,sensY-.006,0);
+
+// ---------- labels ----------
+const L=[
+ ['Güneş paneli','6 V 2 W, sabit omurgada',gPanel,[0,.06,0]],
+ ['Işık sensörü','siperlikli, lambayı görmez',gTop,[sensX,sensY+.05,0]],
+ ['Menteşeli alt kapak','tüp + uç kapaklar, aletsiz açılır',gDoor,[MID+.2,CY-.17,.12],'k'],
+ ['Dönen amber kabuk','590 nm, mavi ışığı keser',shell,[.1,0,0],'a'],
+ ['Mevcut armatür','değiştirilmez, içeride kalır',gLum,[CX-.15,CY-.04,.13],'k'],
+ ['Motor + pinyon','N20 redüktörlü, 1:10',gElec,[X0-.05,CY+PY+.03,PZ+.02]],
+ ['Kontrol kutusu','batarya, MCU, hepsi üst gövdede',gRear,[X0-.07,CY+.2,-.12]],
+ ['Hızlı kelepçe kolu','alet yok, Ø42–76 mm adaptör',gRear,[clampX,CY+.07,.09]],
+ ['Kilit mandalı (3 adet)','elle bastırılır',gDoor,[X1+.015,CY-.04,HR+.03]],
+ ['Ayar topuzu','elle çevrilir, ayağı indirir',sups[0].mv,[SUPX[0],CY+.385,0]],
+ ['Destek ayağı + kauçuk ped','lambanın üstüne oturur',sups[0].mv,[SUPX[0],CY+.06,.08]],
+];
+const labelsEl=document.getElementById('labels');
+const lbls=L.map(([t,s,obj,p,k])=>{const d=document.createElement('div');d.className='lbl'+(k==='k'?' k':'');d.innerHTML='<b></b><small></small>';d.querySelector('b').textContent=t;d.querySelector('small').textContent=s;labelsEl.appendChild(d);return{d,obj,p:new THREE.Vector3(...p)}});
+
+// ---------- state ----------
+const st={night:true,cycle:false,exp:false,x:false,lbl:true,time:13,sup:100,inst:-1};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({night:st.night,exp:st.exp,x:st.x,lbl:st.lbl,sup:st.sup}));
+let drumA=0,lampK=0,skyK=0,expK=0,xK=0,supK=1;
+const $=id=>document.getElementById(id);
+const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+function sync(){press('bDay',!st.night&&!st.cycle);press('bNight',st.night&&!st.cycle);press('bCycle',st.cycle);press('bExp',st.exp);press('bX',st.x);press('bLbl',st.lbl);labelsEl.classList.toggle('off',!st.lbl)}
+$('bDay').onclick=()=>{st.cycle=false;st.night=false;st.time=13;sync()};
+$('bNight').onclick=()=>{st.cycle=false;st.night=true;st.time=23;sync()};
+$('bCycle').onclick=()=>{st.cycle=!st.cycle;sync()};
+$('bExp').onclick=()=>{st.exp=!st.exp;sync()};
+$('bX').onclick=()=>{st.x=!st.x;sync()};
+$('bLbl').onclick=()=>{st.lbl=!st.lbl;sync()};
+$('sup').oninput=e=>{st.sup=+e.target.value};
+$('bSeat').onclick=()=>{st.sup=st.sup>=100?0:100;$('sup').value=st.sup};
+// ---------- installation walkthrough ----------
+const STEPS=[
+ {t:'Kapsül açık gelir: alt kapak ve kelepçenin alt çenesi açık, amber kabuk üstte park halinde.',lift:.55,door:1,sup:0,lock:1},
+ {t:'Taşıma sapından tutup lambanın üstüne indir. Kol, arka kapaktaki kauçuk contalı yuvaya oturur.',lift:0,door:1,sup:0,lock:1},
+ {t:'Topuzu elle çevir: destek ayağı lambaya oturur, kapsül kendiliğinden hizalanır ve eller serbest kalır.',lift:0,door:1,sup:1,lock:1},
+ {t:'Alt kapağı kaldırıp kapat: tüpün alt yarısı ve kelepçenin alt çenesi tek hareketle kapanır.',lift:0,door:0,sup:1,lock:1},
+ {t:'Üç mandalı ve kelepçe kolunu bastır. Alet gerekmez, kablo yok; kapsül çalışmaya başlar.',lift:0,door:0,sup:1,lock:0},
+];
+let doorK=0,liftK=0,lockK=0,autoT=null;
+function showStep(i){
+  st.inst=i;clearTimeout(autoT);
+  if(i<0){$('step').hidden=true;$('bInst').textContent=tx('bInst');press('bInst',false);return}
+  const s=STEPS[i];st.sup=s.sup*100;$('sup').value=st.sup;
+  $('step').hidden=false;$('step').innerHTML=stepHTML(i);
+  $('bInst').textContent=tx('bInstOn');press('bInst',true);
+}
+function play(i){showStep(i);if(i<STEPS.length-1)autoT=setTimeout(()=>play(i+1),3800)}
+$('bInst').onclick=()=>{if(st.inst>=0){showStep(-1);return}st.cycle=false;st.night=false;st.time=13;st.exp=false;sync();go('inst');play(0)};
+$('bPrev').onclick=()=>{if(st.inst<0){$('bInst').click();return}showStep(Math.max(0,st.inst-1))};
+$('bNext').onclick=()=>{if(st.inst<0){$('bInst').click();return}showStep(Math.min(STEPS.length-1,st.inst+1))};
+const views={inst:[[3.25,7.05,2.7],[1.8,6.38,0]],near:[[3.2,6.85,2.0],[CX-.12,CY+.02,0]],under:[[2.35,5.55,1.05],[CX,CY,0]],side:[[1.93,6.3,2.3],[1.93,6.2,0]],street:[[7.5,3.2,9],[1.6,2.6,0]]};
+let camGoal=null;
+const go=v=>{camGoal={p:new THREE.Vector3(...views[v][0]),t:new THREE.Vector3(...views[v][1])}};
+$('cNear').onclick=()=>go('near');$('cUnder').onclick=()=>go('under');$('cSide').onclick=()=>go('side');$('cStreet').onclick=()=>go('street');
+camera.position.set(...views.near[0]);controls.target.set(...views.near[1]);
+function start(d){Object.assign(st,{night:d.night??true,exp:!!d.exp,x:!!d.x,lbl:d.lbl!==false,sup:d.sup??100});$('sup').value=st.sup;supK=st.sup/100;st.time=st.night?23:13;drumA=st.night?Math.PI:0;sync()}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);resize();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const skyDay=new THREE.Color(0x9cc6e8),skyNight=new THREE.Color(0x080c18),sky=new THREE.Color();
+const white=new THREE.Color(0xfff3e4),amber=new THREE.Color(0xffa020),lc=new THREE.Color();
+scene.fog=new THREE.Fog(0x9cc6e8,18,60);
+const v=new THREE.Vector3();let last=performance.now(),statusTxt='';
+const lerp=(a,b,k)=>a+(b-a)*k;
+const fmt=t=>{const h=Math.floor(t)%24,m=Math.floor((t%1)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+
+// ---------- language (TR / EN) for the embedded model ----------
+const LBL_EN=[
+ ['Solar panel','6 V 2 W, on the fixed spine'],
+ ['Light sensor','hooded, cannot see the lamp'],
+ ['Hinged lower door','tube + end caps, opens without tools'],
+ ['Rotating amber shell','~590 nm, blocks blue light'],
+ ['Existing luminaire','stays in place, not replaced'],
+ ['Motor + pinion','N20 gear motor, 1:10'],
+ ['Control unit','battery + MCU, all in the upper body'],
+ ['Quick-release clamp','tool-free, Ø42–76 mm adapters'],
+ ['Latches (3)','closed by hand'],
+ ['Adjustment knob','turn by hand to lower the leg'],
+ ['Support leg + rubber pads','rests on top of the lamp'],
+];
+const STEPS_EN=[
+ 'The capsule arrives open: lower door and clamp jaw open, amber shell parked on top.',
+ 'Hold it by the handle and lower it onto the lamp. The arm sits in the rubber-sealed notch of the rear cap.',
+ 'Turn the knob by hand: the support leg rests on the lamp, the capsule aligns itself and your hands are free.',
+ 'Swing the lower door shut: the lower tube half and the lower clamp jaw close in one move.',
+ 'Snap the three latches and the clamp lever. No tools, no wires; the capsule starts working.',
+];
+function stepHTML(i){return '<b>'+tx('step')+' '+(i+1)+'/'+STEPS.length+'</b> '+esc(lang==='en'?STEPS_EN[i]:STEPS[i].t)}
+function applyLang(){
+  document.documentElement.lang=lang;
+  for(const id of['bPrev','bNext','bDay','bNight','bCycle','bExp','bX','bLbl','cNear','cSide','cUnder','cStreet'])$(id).textContent=tx(id);
+  $('supL').textContent=tx('supL');
+  $('bInst').textContent=tx(st.inst>=0?'bInstOn':'bInst');
+  lbls.forEach((l,i)=>{const r=lang==='en'?LBL_EN[i]:L[i];l.d.querySelector('b').textContent=r[0];l.d.querySelector('small').textContent=r[1]});
+  if(st.inst>=0)$('step').innerHTML=stepHTML(st.inst);
+  statusTxt='';
+}
+addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data;if(d&&d.type==='lang'&&(d.lang==='tr'||d.lang==='en')){lang=d.lang;applyLang()}});
+applyLang();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  // time + sensor logic
+  if(st.cycle){st.time=(st.time+dt*1.2)%24}
+  const sunUp=Math.max(0,Math.sin((st.time-6)/12*Math.PI));
+  const lux=Math.round(sunUp>0?Math.max(2,sunUp*45000):0.5);
+  if(st.cycle){if(lux<20)st.night=true;else if(lux>50)st.night=false;sync()}
+  const k=reduce?1:Math.min(1,dt*1.6);
+  const inst=st.inst>=0?STEPS[st.inst]:null;
+  const targetA=(st.night&&!inst)?Math.PI:0;
+  drumA+= (targetA-drumA)*(reduce?1:Math.min(1,dt*1.1));
+  gDrum.rotation.x=drumA;
+  const lampOn=st.cycle?(lux<20?1:0):(st.night?1:0);
+  lampK=lerp(lampK,lampOn,k);
+  const dayLight=st.cycle?Math.min(1,sunUp*2.2):(st.night?0:1);
+  skyK=lerp(skyK,dayLight,k);
+  expK=lerp(expK,st.exp?1:0,reduce?1:Math.min(1,dt*3));
+  xK=lerp(xK,st.x?1:0,reduce?1:Math.min(1,dt*4));
+  // exploded offsets
+  gRear.position.x=-.32*expK;gFront.position.x=.32*expK;gTube.position.z=.55*expK;gTop.position.y=.38*expK;gDrumHold.position.z=-.5*expK;
+  for(const r of rollers)r.visible=expK<.3;
+  const ik=reduce?1:Math.min(1,dt*2.2);
+  doorK=lerp(doorK,inst?inst.door:0,ik);liftK=lerp(liftK,inst?inst.lift:0,ik);lockK=lerp(lockK,inst?inst.lock:0,reduce?1:Math.min(1,dt*4));
+  gDoorPiv.rotation.x=doorK*2.0;gDoorPiv.position.y=CY-.35*expK;
+  gCap.position.y=liftK;
+  lever.rotation.z=-1.1*lockK;
+  for(const l of latches)l.rotation.x=1.3*lockK;
+  supK=lerp(supK,st.sup/100,reduce?1:Math.min(1,dt*3));
+  for(const s of sups){s.mv.position.y=TRAVEL*(1-supK);s.knob.rotation.y=(1-supK)*Math.PI*10}
+  $('bSeat').textContent=st.sup>=100?tx('seatUp'):tx('seatDown');
+  mHousing.opacity=1-.78*xK;mHousing.depthWrite=xK<.5;
+  // light
+  const cover=(1-Math.cos(drumA))/2; // 0 = amber on top, 1 = amber under LEDs
+  lc.copy(white).lerp(amber,cover);
+  spot.color.copy(lc);spot.intensity=lampK*220*(1-.35*cover);
+  mBeam.color.copy(lc);mBeam.opacity=lampK*(.05+.03*(1-skyK))*(1-skyK*.8);
+  pool.material.color.copy(lc);pool.material.opacity=lampK*.22*(1-skyK*.7);
+  mLed.emissiveIntensity=lampK*2.2;
+  mAmber.emissiveIntensity=lampK*(.25+.9*cover);
+  sky.copy(skyNight).lerp(skyDay,skyK);scene.background=sky;scene.fog.color.copy(sky);
+  hemi.intensity=.45+.6*skyK;sun.intensity=2.4*skyK;moon.intensity=.7*(1-skyK);fill.intensity=1.6*(1-skyK);inner.color.copy(lc);inner.intensity=lampK*1.2;
+  renderer.toneMappingExposure=1.15+.45*(1-skyK);
+  // camera tween
+  if(camGoal){camera.position.lerp(camGoal.p,reduce?1:.08);controls.target.lerp(camGoal.t,reduce?1:.08);if(camera.position.distanceTo(camGoal.p)<.01)camGoal=null}
+  controls.update();
+  renderer.render(scene,camera);
+  // labels
+  if(st.lbl){const w=canvas.clientWidth,h=canvas.clientHeight;
+    for(const l of lbls){
+      v.copy(l.p);l.obj.localToWorld(v);
+      const dist=camera.position.distanceTo(v);v.project(camera);
+      const vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05&&dist<4.5;
+      l.d.style.opacity=vis?1:0;
+      if(vis)l.d.style.transform=`translate(${((v.x+1)/2*w).toFixed(1)}px,${((1-v.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`;
+    }}
+  // status
+  const pos=cover>.95?tx('down'):cover<.05?tx('up'):tx('turn');
+  const s=`<span>${tx('time')} <b>${fmt(st.time)}</b></span><span>${tx('amb')} <b>${lux.toLocaleString(tx('loc'))} lux</b></span><span>${tx('shell')} <b>${pos}</b></span><span>${tx('sup')} <b>${supK>.98?tx('seated'):tx('free')+', '+Math.round((1-supK)*TRAVEL*1000)+' mm'}</b></span>`;
+  if(s!==statusTxt){$('status').innerHTML=s;statusTxt=s}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
